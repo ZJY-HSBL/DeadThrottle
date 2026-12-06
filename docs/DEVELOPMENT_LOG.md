@@ -25,3 +25,5 @@ User screenshot showed a gap between wheels and vehicle. Reworked axle rest leng
 - Configured version-driven GitHub prerelease workflow with build ZIP and SHA256 checksums.
 - Deliberately kept scope to one vehicle and one route. Phaser/WebGL migration, production art, audio, full ragdoll and browser performance validation remain outstanding.
 - Existing server deployment is unchanged.
+
+First CI: 13 logic tests passed; fixed malformed workshop price markup identified by the production build. Added compatibility fallback for older browser AbortSignal implementations. Build and browser validation rerun.
