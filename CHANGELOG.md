@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.0-alpha — 2026-12-06
+
+- Added optional raster texture renderer for a high-detail layered car, independent wheels and upgrade sprites, painted workshop, wasteland backdrop, clipped asphalt terrain and supply crates.
+- Reworked workshop upgrade strip and asset-aware menu; retained previous simulation and bilingual UI.
+- Added shared version-independent asset-pack installation, integrity validation, fallback and regression tests.
+- Raster art is distributed separately due to binary transfer constraints; zombie art is unchanged and production visual tests are pending.
+
 ## 0.3.0-alpha — 2026-12-06
 
 - Reworked axle constraint geometry and suspension rendering from actual rigid-body coordinates; drive force applied at grounded wheels, not directly to chassis.

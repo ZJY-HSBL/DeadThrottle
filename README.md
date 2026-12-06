@@ -6,7 +6,7 @@
 
 A side-scrolling vehicular survival game about a last road out of a collapsed industrial wasteland. Push through infected territory, salvage cash, rebuild your vehicle, and fight for another mile.
 
-## Current build — v0.3.0-alpha
+## Current build — v0.4.0-alpha
 
 Engineering alpha: layered vehicle artwork, fixed-step vehicle physics, moving infected, stylized detachable parts, synthesized dynamic engine and impact sound, fuel-limited runs, garage upgrades and persistent progress. This is an alpha, not a finished commercial release.
 
@@ -29,3 +29,7 @@ Keyboard: W / Up accelerate; S / Down brake; A / D or Left / Right balance; Shif
 See [development log](docs/DEVELOPMENT_LOG.md), [art direction](docs/ART_BIBLE.md), and [deployment](docs/DEPLOYMENT.md).
 
 Original project assets; commercial distribution rights reserved. Third-party libraries retain their licenses.
+
+## HD art pack
+
+The v1 raster art pack is separately distributed; install it once on the server or unpack it under `public/art-pack/v1/` for local builds. The game automatically detects it and otherwise uses legacy art. See deployment documentation. The GitHub ZIP is code-only and does not include the separate binary artwork.

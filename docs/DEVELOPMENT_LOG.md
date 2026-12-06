@@ -1,5 +1,9 @@
 # Development log
 
+## 2026-12-06 — v0.4.0-alpha
+
+Generated and processed 17 original WebP texture files (car, modular upgrades, wheel, backgrounds and props). Garage composition preview checked visually. Connected raster renderer and workshop layout, added optional manifest-driven loading and verified one-time asset installer. The actual binary pack is separately delivered; source release does not contain it. E2E fixture checks the textured rendering path, not commercial art quality. No remote deployment; zombie sprite overhaul remains unfinished.
+
 ## 2026-12-06 — v0.3.0-alpha
 
 User screenshot showed a gap between wheels and vehicle. Reworked axle rest lengths, triangulation, constraint stiffness and actual world-coordinate shock/axle rendering. Replaced chassis thrust with grounded wheel traction and torque (boost remains chassis thrust). Added failure monitor and integrity-based attacks, stylized red hit particles, persistent bilingual interface and regression tests. Visual quality remains an alpha; full physical realism and real-device verification are not yet demonstrated. Initial CI: 10/11 logic tests passed; suspension regression detected excessive extension. Added immutable local mounting coordinates and finite travel constraint; retry pending. Existing deployed v0.2 is not modified remotely.

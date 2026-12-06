@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {assetRoots} from '../src/art-pack.js';
+test('versioned game uses shared persistent art root',()=>{assert.equal(assetRoots('https://example.com/games/deadthrottle/releases/v0.4.0-alpha/')[0].href,'https://example.com/games/deadthrottle/art-pack/v1/')});
+test('dev game uses local public art directory',()=>{assert.equal(assetRoots('http://localhost:5173/')[0].href,'http://localhost:5173/art-pack/v1/')});
