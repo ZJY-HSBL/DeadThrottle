@@ -1,5 +1,9 @@
 # Development log
 
+## 2026-12-06 — v0.3.0-alpha
+
+User screenshot showed a gap between wheels and vehicle. Reworked axle rest lengths, triangulation, constraint stiffness and actual world-coordinate shock/axle rendering. Replaced chassis thrust with grounded wheel traction and torque (boost remains chassis thrust). Added failure monitor and integrity-based attacks, stylized red hit particles, persistent bilingual interface and regression tests. Visual quality remains an alpha; full physical realism and real-device verification are not yet demonstrated. CI pending; existing deployed v0.2 is not modified remotely.
+
 ## 2026-12-06 — v0.2.0-alpha
 
 - Added original Web Audio synthesis, impact feedback and HUD speed.

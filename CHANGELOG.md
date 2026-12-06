@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0-alpha — 2026-12-06
+
+- Reworked axle constraint geometry and suspension rendering from actual rigid-body coordinates; drive force applied at grounded wheels, not directly to chassis.
+- Added loss reasons: depleted fuel and boost after coasting, immobilization, infected overrun, rollover, wreck, timeout and manual exit.
+- Added infected close-range attacks, vehicle integrity, warnings and stylized red impact particles and ground marks.
+- Added persistent Chinese/English switch covering menu, garage, HUD, pause, results and controls.
+- Added suspension, failure-state and language regression tests. CI pending.
+
 ## 0.2.0-alpha — 2026-12-06
 
 - Added synthesized engine, gun, impact and purchase sounds; sound toggle.
