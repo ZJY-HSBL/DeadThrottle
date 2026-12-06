@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.6.0-alpha — 2026-12-06
+
+- Twelve campaign routes with authored terrain profiles, distinct lengths, enemy density, obstacle distribution, supplies and tint.
+- Normal, Hard (default), Nightmare change enemy density/health, fuel use, attacks, supply spacing and salvage; three dense encounter zones per stage.
+- Persistent sequential unlocks, per-stage distance records and first-clear bonus per difficulty. Existing garage saves migrate.
+- Bilingual campaign map, difficulty selector, stage HUD and completion flow. Reuses existing art pack; unique environment artwork and full clearability playtest remain pending.
+
 ## 0.5.0-alpha — 2026-12-06
 
 - Added seven-part original textured SVG infected rig with displacement-driven gait, layered limbs and attack poses. Raster infected art remains pending.

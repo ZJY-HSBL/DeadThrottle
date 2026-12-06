@@ -12,7 +12,7 @@ export function evaluateRun(m,s,dt){
  else if(!s.throttle)m.stuck=Math.max(0,m.stuck-dt*.5);
  m.overturned=s.upsideDown&&slow?m.overturned+dt:0;
  m.pressure=s.nearby>0&&Math.abs(s.vx)<1.2?m.pressure+dt:Math.max(0,m.pressure-dt*2);
- if(m.pressure>=4.5)return 'overrun';
+ if(m.pressure>=(s.pressureLimit??4.5))return 'overrun';
  if(m.overturned>=4)return 'rollover';
  if(s.fuel<=0&&s.boost<=0&&m.stopped>=2.2)return 'fuel';
  if(m.stuck>=9)return 'stuck';

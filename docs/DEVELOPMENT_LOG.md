@@ -1,5 +1,9 @@
 # Development log
 
+## 2026-12-06 — v0.6.0-alpha
+
+Expanded from one route to 12 authored terrain configurations and three difficulty settings. Hard is the default. Added encounter clusters, progression migration, stage records, unlocks and one-time difficulty-specific clear bonuses, plus campaign and physics regression tests. All routes reuse the existing art pack with tint differences rather than independent illustrations. Full campaign balance and completion testing pending; no server changes.
+
 ## 2026-12-06 — v0.5.0-alpha
 
 Connected unused road assets to real physics objects, impact-based destructibility and pickup mechanics. Implemented an original seven-part SVG infected rig with motion-driven walk phase and attack poses; not a final high-resolution raster character. Added capped dust and debris, boost flame, bilingual run summary and regression tests. No additional binary pack or server config changes needed. CI and real-device visual acceptance pending.
