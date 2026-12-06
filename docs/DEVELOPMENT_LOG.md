@@ -1,5 +1,9 @@
 # Development log
 
+## 2026-12-06 — v0.5.0-alpha
+
+Connected unused road assets to real physics objects, impact-based destructibility and pickup mechanics. Implemented an original seven-part SVG infected rig with motion-driven walk phase and attack poses; not a final high-resolution raster character. Added capped dust and debris, boost flame, bilingual run summary and regression tests. No additional binary pack or server config changes needed. CI and real-device visual acceptance pending.
+
 ## 2026-12-06 — v0.4.0-alpha
 
 Generated and processed 17 original WebP texture files (car, modular upgrades, wheel, backgrounds and props). Garage composition preview checked visually. Connected raster renderer and workshop layout, added optional manifest-driven loading and verified one-time asset installer. The actual binary pack is separately delivered; source release does not contain it. E2E fixture checks the textured rendering path, not commercial art quality. No remote deployment; zombie sprite overhaul remains unfinished.

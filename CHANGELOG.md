@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.0-alpha — 2026-12-06
+
+- Added seven-part original textured SVG infected rig with displacement-driven gait, layered limbs and attack poses. Raster infected art remains pending.
+- Activated barrel, crate, barricade and concrete collision bodies with different mass and break resistance, debris and obstacle salvage.
+- Added finite fuel/ammo pickups, decorative road signs, tire dust and active booster flame, using installed v1 art pack without extra uploads.
+- Added bilingual salvage breakdown and tests for prop types, gait, pickups and effect limits. CI pending.
+
 ## 0.4.0-alpha — 2026-12-06
 
 - Added optional raster texture renderer for a high-detail layered car, independent wheels and upgrade sprites, painted workshop, wasteland backdrop, clipped asphalt terrain and supply crates.

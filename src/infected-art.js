@@ -1,0 +1,21 @@
+// Original textured SVG rig. Separate limbs, explicit pivot points and painterly gradients.
+// This is a compact scalable interim character set, not a raster asset pack.
+const defs='<defs><linearGradient id="cloth" x2="1" y2="1"><stop stop-color="#a49478"/><stop offset=".48" stop-color="#655947"/><stop offset="1" stop-color="#302d27"/></linearGradient><linearGradient id="denim" x2="1" y2="1"><stop stop-color="#777c6b"/><stop offset=".5" stop-color="#464d43"/><stop offset="1" stop-color="#252c27"/></linearGradient><linearGradient id="skin" x2="1" y2="1"><stop stop-color="#a5ab85"/><stop offset=".5" stop-color="#747b60"/><stop offset="1" stop-color="#414a38"/></linearGradient><linearGradient id="boot" x2="1" y2="1"><stop stop-color="#555348"/><stop offset="1" stop-color="#252620"/></linearGradient></defs>';
+const shapes={
+torso:'<path d="M9 3 15 1 22 5 27 14 25 30 20 38 9 36 5 27 3 12Z" fill="url(#cloth)"/><path d="M10 3 15 12 21 5M15 12 17 34M7 17l6 3-1 8-5-1M18 16l6-2-1 9-5 2" fill="none" stroke="#332e25"/><path d="M6 10 8 15 6 24M20 8l4 7M12 31l4 2M20 29l3-3" stroke="#b2a080" stroke-width=".8" fill="none"/><path d="M7 33l3-4 3 4 3-2 3 4 4-3" stroke="#292b23" fill="none"/>',
+head:'<path d="M6 20 6 16 3 10 4 5 9 2 17 1 22 5 23 9 26 13 22 15 23 19 18 24 10 23 8 26 3 24Z" fill="url(#skin)"/><path d="M4 5 9 1 17 1 21 4 19 8 12 7 7 11 4 10Z" fill="#47493a"/><path d="M16 10l6 1-1 3-5-1Z" fill="#252a20"/><path d="M17 11h3" stroke="#dad3ad"/><path d="M17 18l5-1M8 12l2 5 4 2" fill="none" stroke="#34392c"/><path d="M9 5l5-2M10 22l5 1" stroke="#b6b398" stroke-width=".8"/>',
+thigh:'<path d="M5 1 16 2 17 13 13 23 5 23 2 15Z" fill="url(#denim)"/><path d="M6 3 5 14 8 19M13 5l-2 8 2 6" stroke="#8c8e79" stroke-width=".8" fill="none"/><path d="M4 16l3 2 3-2 4 2" stroke="#282d26" fill="none"/>',
+shin:'<path d="M5 1 14 1 15 11 12 23 4 24 2 16Z" fill="url(#denim)"/><path d="M5 4 6 14 5 19M12 6l-2 10" stroke="#8f917e" stroke-width=".8" fill="none"/><path d="M4 20l4-2 5 2" stroke="#343a2f" fill="none"/>',
+boot:'<path d="M3 1 12 1 14 8 22 10 24 14 22 17 3 17 1 14Z" fill="url(#boot)"/><path d="M3 14h19M5 4l7 2M5 7l8 2" fill="none" stroke="#9d9076" stroke-width=".8"/>',
+upper:'<path d="M5 1 12 1 15 6 13 14 9 21 3 20 1 13 2 5Z" fill="url(#cloth)"/><path d="M3 5 5 12 4 16M10 5l2 5" stroke="#b1a087" fill="none" stroke-width=".8"/><path d="M2 17l4-2 3 3 4-2" fill="none" stroke="#322d25"/>',
+fore:'<path d="M4 1 11 2 12 12 10 17 14 21 12 24 7 22 4 24 1 21 2 16 1 8Z" fill="url(#skin)"/><path d="M4 4l1 8M8 18l2 4M4 18l1 4" stroke="#3d4937" stroke-width=".7" fill="none"/>'
+};
+const sizes={torso:[30,40],head:[28,28],thigh:[19,25],shin:[17,26],boot:[26,19],upper:[16,23],fore:[16,26]};
+export function rigSource(name){const [w,h]=sizes[name];return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'" width="'+w*4+'" height="'+h*4+'">'+defs+'<g stroke="#292a23" stroke-width="1.25" stroke-linejoin="round">'+shapes[name]+'</g></svg>'}
+export async function loadInfectedRig(load){return Object.fromEntries(await Promise.all(Object.keys(shapes).map(async name=>[name,await load('data:image/svg+xml;charset=utf-8,'+encodeURIComponent(rigSource(name)))])))}
+function limb(c,img,x,y,a,w,h,pivotX=.5){c.save();c.translate(x,y);c.rotate(a);c.drawImage(img,-w*pivotX,0,w,h);c.restore();return [x-Math.sin(a)*h*.86,y+Math.cos(a)*h*.86]}
+export function drawInfectedRig(c,rig,z){const phase=z.phase||0,walk=!z.dead&&!z.attacking&&z.walking,attack=!z.dead&&z.attacking;const swing=walk?Math.sin(phase)*.70:0,bob=walk?Math.abs(Math.sin(phase))*1.4:0;const scale=z.kind?1.07:1;c.scale(scale,scale);c.translate(0,-bob);if(z.kind)c.filter='saturate(.7) brightness(.83)';
+function leg(side){const t=side*swing+(z.dead?.55:0),bend=walk?Math.max(0,side*Math.cos(phase))*.6:.10;const k=limb(c,rig.thigh,side*5,0,t,13,20);const a=limb(c,rig.shin,k[0],k[1],t-bend,11,19);limb(c,rig.boot,a[0],a[1],0,17,8,.27)}
+function arm(side){const a=(attack?-1.32:-.55)+side*swing*.38+(attack?Math.sin(phase)*.24:0);const k=limb(c,rig.upper,side*8,-22,a,10,15);limb(c,rig.fore,k[0],k[1],a-.47,9,16)}
+c.save();c.globalAlpha=.78;leg(-1);arm(-1);c.restore();leg(1);c.drawImage(rig.torso,-13,-30,26,35);arm(1);c.drawImage(rig.head,-9,-45,21,23);
+}
