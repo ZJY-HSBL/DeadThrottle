@@ -7,6 +7,7 @@ import {loadArt,drawMenu,drawRun} from './render.js';
 import {VEHICLES,getVehicle,selectVehicle} from './vehicles.js';
 import {mapSvg} from './world-art.js';
 import {dashboardMarkup,setNeedles,gameSpeed} from './dashboard.js';
+import {upgradePart} from './upgrade-art.js';
 import {createRunMonitor,evaluateRun} from './failure.js';
 import {translate,reasonKey} from './i18n.js';
 const $=id=>document.getElementById(id),canvas=$('world'),ctx=canvas.getContext('2d'),screen=$('screen'),hud=$('hud'),touch=$('touch');
@@ -14,7 +15,7 @@ const key='deadthrottle.save.v1';let save,lang='en';try{save=restore(localStorag
 const persist=()=>{try{localStorage.setItem(key,JSON.stringify(save))}catch{}};
 const t=k=>translate(lang,k);
 const partSprites={fuel:'fuel',tires:'wheel',boost:'boost',gun:'gun',armor:'ram'};
-function partIcon(k){const img=art?.pack?.[partSprites[k]];return img?'<img class="part-icon" src="'+img.src+'" alt="">':''}
+function partIcon(k){const v=getVehicle(save.vehicle),img=art?.upgrades?.images[v.id+'-'+k]||upgradePart(art,v,k)?.image||art?.pack?.[partSprites[k]];return img?'<img class="part-icon" src="'+img.src+'" alt="">':''}
 const input={up:false,down:false,left:false,right:false,boost:false};const clear=()=>Object.keys(input).forEach(k=>input[k]=false);
 const keys={ArrowUp:'up',w:'up',ArrowDown:'down',s:'down',ArrowLeft:'left',a:'left',ArrowRight:'right',d:'right',Shift:'boost'};
 let mode='boot',art,world,config,cam=0,furthest=0,elapsed=0,acc=0,last=0,previousKills=0,previousAmmo=0,previousPropHits=0,previousCollected=0,monitor,result;
@@ -25,7 +26,7 @@ function updateLanguage(){document.documentElement.lang=lang==='zh'?'zh-CN':'en'
 langBtn.onclick=()=>{lang=lang==='zh'?'en':'zh';try{localStorage.setItem('deadthrottle.lang',lang)}catch{}updateLanguage();if(mode==='menu')menu();else if(mode==='garage')garage();else if(mode==='help')help();else if(mode==='campaign')campaign();else if(mode==='fleet')fleet();else if(mode==='drive'){clear();buildHUD()}else if(mode==='pause'){buildHUD();showPause()}else if(mode==='result')showResult()};
 updateLanguage();
 function state(m){mode=m;audio.active(m==='drive');clear();screen.className='screen';hud.hidden=m!=='drive'&&m!=='pause';touch.hidden=m!=='drive'||!isTouch();screen.innerHTML=''}
-function menu(){state('menu');screen.innerHTML='<span class="eyebrow">'+t('sector')+'</span><img class="logo" src="'+import.meta.env.BASE_URL+'art/logo.svg" alt="DeadThrottle"><p class="tag">'+t('tag')+'</p><div class="menu"><button class="primary" id="play">'+t('play')+'</button><button id="controls">'+t('controls')+'</button><button id="sound">'+t('sound')+': '+t(audio.muted?'off':'on')+'</button></div><span class="credit">ALPHA / BUILD 0.8.0 · '+(art.pack?t('artReady'):t('artMissing'))+' · '+(Object.keys(art.stages).length===12?t('worldArtReady'):t('worldArtMissing'))+' · '+(art.fleet?t('fleetArtReady'):t('fleetArtMissing'))+'</span>';$('play').onclick=()=>{audio.unlock();garage()};$('sound').onclick=()=>{audio.unlock();audio.setMute(!audio.muted);$('sound').textContent=t('sound')+': '+t(audio.muted?'off':'on')};$('controls').onclick=help}
+function menu(){state('menu');screen.innerHTML='<span class="eyebrow">'+t('sector')+'</span><img class="logo" src="'+import.meta.env.BASE_URL+'art/logo.svg" alt="DeadThrottle"><p class="tag">'+t('tag')+'</p><div class="menu"><button class="primary" id="play">'+t('play')+'</button><button id="controls">'+t('controls')+'</button><button id="sound">'+t('sound')+': '+t(audio.muted?'off':'on')+'</button></div><span class="credit">ALPHA / BUILD 0.8.1 · '+(art.pack?t('artReady'):t('artMissing'))+' · '+(Object.keys(art.stages).length===12?t('worldArtReady'):t('worldArtMissing'))+' · '+(art.fleet?t('fleetArtReady'):t('fleetArtMissing'))+' · '+(art.upgrades?t('upgradeArtReady'):t('upgradeArtMissing'))+'</span>';$('play').onclick=()=>{audio.unlock();garage()};$('sound').onclick=()=>{audio.unlock();audio.setMute(!audio.muted);$('sound').textContent=t('sound')+': '+t(audio.muted?'off':'on')};$('controls').onclick=help}
 function help(){state('help');screen.classList.add('result');screen.innerHTML='<h1>'+t('controls')+'</h1><p>'+['help1','help2','help3','help4'].map(t).join('<br>')+'</p><button id="back">'+t('back')+'</button>';$('back').onclick=menu}
 const stageTitle=s=>lang==='zh'?s.zh:s.en;
 const difficultyTitle=k=>stageTitle(DIFFICULTIES[k]);

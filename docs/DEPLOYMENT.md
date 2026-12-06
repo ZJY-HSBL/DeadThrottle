@@ -21,3 +21,7 @@ The current connector cannot upload local binary art into GitHub; the release ar
 ## FleetPack-v2 (v0.8+)
 
 Upload `DeadThrottle-FleetPack-v2.zip` once, verify SHA256 `1583bfb11495b5988f09b2e3f159a6559a6ec61494531b60d2be997c5909a005`, extract into `/var/www/games/deadthrottle/art-pack/fleet-v2/`, and grant read access. Contains manifest, six wheel-less raster bodies, six concept previews and new camp background. Existing art packs remain compatible. No nginx changes.
+
+## UpgradePack-v3 (v0.8.1+)
+
+SHA256 `04777f12c282505da00bfa856b7dabd06fe66322c329f5f658e4f222f1752b9f`. Install into `/var/www/games/deadthrottle/art-pack/upgrades-v3/` alongside installed FleetPack-v2. Includes 36 WebP sprites and measured anchors in manifest. Do not delete v1 or fleet-v2. New game requires no nginx changes. With new pack absent, calibrated old part mounting is still used for installed HD bodies.

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.1-alpha — 2026-12-06
+
+- Fix floating attachments: use measured vehicle-body mounting coordinates and sprite contact anchors rather than bounding-box top/width offsets.
+- Add six distinct engine, fuel, tire, nitro, gun and armor textures per vehicle family (36 total), matching shop icons and in-run rendering. Remove placeholder rectangle engine on HD bodies.
+- Use corrected mount points even with the old parts pack. New pack is optional and independently distributed. Level sizes vary; not 360 unique level textures.
+- Add anchor invariant and shop switching tests. All six level 3/10 compositions inspected offline; actual browser rendering with real assets and deployment pending.
+
 ## 0.8.0-alpha — 2026-12-06
 
 - Removed chapter restrictions from vehicle purchases, isolated each vehicle's upgrades and retained previous owned cars/cash/stages.

@@ -1,5 +1,9 @@
 # Development log
 
+## 2026-12-06 — v0.8.1-alpha
+
+User screenshot showed floating turret, fuel tank, bumper and placeholder engine. Measured the actual alpha silhouette of each of six HD bodies and the actual contact point of each of 36 new vehicle-specific upgrade sprites. Replaced top-edge offsets with exact body-space anchor mapping; all ten levels preserve contact. Added per-car shop icons, upgraded wheels and corrected garage stance. Independently composed and visually inspected six cars at levels 3 and 10. Assets remain separate from code release due to binary transfer limits; no production deployment. Individual levels resize each car's own part artwork, not ten separately drawn pieces per part. CI pending.
+
 ## 2026-12-06 — v0.8.0-alpha
 
 Reviewed Earn to Die gameplay description and separated vehicle purchases from route unlocks. Each car has its own upgrade state; former shared upgrades migrate to active car only. Added real-time SVG instrument cluster with 0–360 km/h scale, fuel needle and low-fuel alert. Game speed derived from 60 Hz, ten world pixels/metre. Generated wheel-less body sheet, cropped six raster vehicles and calibrated axle anchors; full-upgrade portraits are concept-only, modular gameplay upgrades depend on car geometry and levels. New camp panorama is 2172×724; other 11 backgrounds remain interim, no claim of HD completion. Fleet art is distributed separately, no server changes. Tests pending.
