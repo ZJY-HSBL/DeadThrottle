@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 130"><defs><linearGradient id="paint" x2="0" y2="1"><stop stop-color="#a6aa86"/><stop offset=".34" stop-color="#7e896a"/><stop offset=".75" stop-color="#4c5848"/><stop offset="1" stop-color="#343e34"/></linearGradient><linearGradient id="glass" x2="1" y2="1"><stop stop-color="#9daea8"/><stop offset=".42" stop-color="#667b77"/><stop offset="1" stop-color="#273a37"/></linearGradient><linearGradient id="steel" x2="0" y2="1"><stop stop-color="#a6a69b"/><stop offset=".42" stop-color="#65675d"/><stop offset="1" stop-color="#262c29"/></linearGradient><pattern id="scratches" width="51" height="23" patternUnits="userSpaceOnUse"><path d="M2 3l18 1m14 14 13-1M8 20l6-1" stroke="#cab99a" opacity=".24" stroke-width="1"/></pattern></defs>
+<g stroke="#202723" stroke-width="3" stroke-linejoin="round">
+<path d="M12 88 25 51 83 43 117 11 204 8 239 40 287 51 310 70 308 99 282 110 37 110 9 99Z" fill="url(#paint)"/>
+<path d="M27 56 84 49 116 19 202 15 236 46 287 56" fill="none" stroke="#c0bfa1" stroke-width="2"/>
+<path d="M91 44 124 20 152 20 151 46Z M160 20 201 20 226 46 160 46Z" fill="url(#glass)"/>
+<path d="M104 39 130 24 147 24 M168 24 192 24" stroke="#d8ddd0" stroke-width="1.5" opacity=".7" fill="none"/>
+<path d="M151 49 153 96 M233 47 241 93 M85 48 79 91" fill="none" stroke="#313c32" stroke-width="2"/>
+<path d="M162 57h16m-81 0h13" stroke="#222b25" stroke-width="3"/>
+<path d="M19 85 298 85 306 99 281 108 36 108 12 97Z" fill="url(#steel)"/>
+<path d="M27 76 90 73 144 75 220 72 285 74" stroke="#b4ad85" stroke-width="2" fill="none"/>
+<path d="M12 69 25 64 30 77 12 80Z" fill="#743d31"/><path d="M281 55 303 66 302 76 282 74Z" fill="#d8c697"/>
+<path d="M301 82h15v18l-19 4Z" fill="#424a43"/><path d="M4 91h27v12H4Z" fill="#4e5249"/>
+<path d="M47 108a32 32 0 0 1 64 0 M218 108a32 32 0 0 1 64 0" fill="#1d2521"/>
+<path d="M42 101a37 37 0 0 1 74 0 M213 101a37 37 0 0 1 74 0" fill="none" stroke="#a2a184" stroke-width="3"/>
+<path d="M112 106h105" stroke="#111917" stroke-width="8"/>
+<path d="M36 58l30-5-5 6-20 3m90 19 31-3-10 5-18 1m113-18 17-3 9 7-11-1" fill="#9d6240" stroke="none" opacity=".8"/>
+<path d="M12 88 25 51 83 43 117 11 204 8 239 40 287 51 310 70 308 99 282 110 37 110 9 99Z" fill="url(#scratches)" stroke="none"/>
+<path d="M118 95h93m-87 3h15m65 0h6" stroke="#c7ba9c" stroke-width="1" opacity=".6"/>
+</g></svg>

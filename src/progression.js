@@ -1,0 +1,6 @@
+export const upgrades={engine:[90,220,480],fuel:[70,180,390],tires:[80,210,450],boost:[140,300,650],gun:[170,380,750],armor:[110,250,520]};
+export const fresh=()=>({day:1,cash:120,best:0,up:Object.fromEntries(Object.keys(upgrades).map(k=>[k,0]))});
+export function restore(raw){try{const a=JSON.parse(raw), b=fresh();if(!a||!Number.isSafeInteger(a.cash)||a.cash<0)return b;for(const k of Object.keys(b.up))b.up[k]=Math.max(0,Math.min(3,Math.trunc(Number(a.up?.[k])||0)));b.cash=a.cash;b.day=Math.max(1,Math.trunc(Number(a.day)||1));b.best=Math.max(0,Math.trunc(Number(a.best)||0));return b}catch{return fresh()}}
+export function buy(s,k){const n=s.up[k],cost=upgrades[k]?.[n];if(!Number.isFinite(cost)||s.cash<cost)return false;s.cash-=cost;s.up[k]++;return true}
+export function reward(distance,kills,best){return Math.floor(Math.max(0,distance)*.27)+Math.max(0,kills)*9+Math.floor(Math.max(0,distance-best)*.15)}
+export function stats(s){const u=s.up;return {fuel:45+u.fuel*23,force:.0026+u.engine*.00115,grip:.85+u.tires*.25,boost:u.boost*3.8,ammo:u.gun*20,armor:u.armor}}

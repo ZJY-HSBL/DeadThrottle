@@ -1,0 +1,3 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {makeWorld,ground} from '../src/physics.js';import {fresh,stats} from '../src/progression.js';
+test('fixed-step world remains finite, driving spends fuel',()=>{const w=makeWorld(stats(fresh()));const start=w.fuel;for(let i=0;i<240;i++)w.update({up:true});assert.ok(w.fuel<start);assert.ok(Number.isFinite(w.body.position.x));assert.ok(Number.isFinite(w.body.position.y));w.dispose()});
+test('terrain is continuous at samples',()=>{for(let x=0;x<22000;x+=20)assert.ok(Math.abs(ground(x+1)-ground(x))<5)});
