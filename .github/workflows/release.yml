@@ -20,6 +20,8 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: npm test
       - run: npm run build
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:e2e
       - run: cd dist && zip -qr ../deadthrottle-web.zip .
       - run: sha256sum deadthrottle-web.zip > SHA256SUMS
       - name: Publish tested alpha if version is new
@@ -30,5 +32,5 @@ jobs:
           if gh release view "$TAG" >/dev/null 2>&1; then
             echo "Version already published; preserving immutable release."
           else
-            gh release create "$TAG" deadthrottle-web.zip SHA256SUMS --target "$GITHUB_SHA" --title "DeadThrottle $TAG" --notes "Engineering alpha. Automated tests and build passed; production art and real-browser playtesting remain outstanding. Not a commercial release." --prerelease
+            gh release create "$TAG" deadthrottle-web.zip SHA256SUMS --target "$GITHUB_SHA" --title "DeadThrottle $TAG" --notes "Engineering alpha. Automated tests, build and Chromium smoke test passed; production art and human playtesting remain outstanding. Not a commercial release." --prerelease
           fi

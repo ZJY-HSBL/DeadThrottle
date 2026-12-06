@@ -6,9 +6,9 @@
 
 A side-scrolling vehicular survival game about a last road out of a collapsed industrial wasteland. Push through infected territory, salvage cash, rebuild your vehicle, and fight for another mile.
 
-## Current build — v0.1.0-alpha
+## Current build — v0.2.0-alpha
 
-First engineering slice: original layered vehicle artwork, fixed-step vehicle physics, walking infected, impact debris, fuel-limited runs, garage upgrades and persistent progress. This is an alpha, not a finished commercial release.
+Engineering alpha: layered vehicle artwork, fixed-step vehicle physics, moving infected, stylized detachable parts, synthesized dynamic engine and impact sound, fuel-limited runs, garage upgrades and persistent progress. This is an alpha, not a finished commercial release.
 
 ## Run
 
@@ -19,6 +19,8 @@ npm install
 npm run dev
 npm test
 npm run build
+npx playwright install chromium
+npm run test:e2e
 npm run preview
 ```
 

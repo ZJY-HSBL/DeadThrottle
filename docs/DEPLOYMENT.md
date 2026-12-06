@@ -1,10 +1,9 @@
 # Deployment
 
-Build with Node 22: npm install, npm test, npm run build. Vite uses relative URLs so the entire dist directory can be served below a subpath.
+The independent production entry is https://api.haishengbulang.cn/games/deadthrottle/ . Existing /games/desert-escape/ stays untouched. Assumes the existing Nginx /games/ static root is /var/www.
 
-Target preview: https://api.haishengbulang.cn/games/deadthrottle-preview/
-Target production: existing /games/desert-escape/ route only after approval and playtesting. Do not overwrite the current installation during alpha.
+On Ubuntu, download and inspect scripts/deploy-release.sh from the repository, then run with sudo and a published release tag. Requires curl, python3, sha256sum, flock. It downloads the GitHub Release ZIP, checks SHA256, rejects unsafe paths, stages extraction, checks key files, publishes an immutable release directory and atomically replaces only the DeadThrottle landing page. The landing page redirects to a version-specific path so old clients retain their assets. Re-run with a previous tag to roll back.
 
-Upload versioned immutable artifacts to staging; verify index.html, JS, SVG and browser startup, then atomically switch the production entry. Preserve previous versions for rollback. Keep entry and resource paths together. Revalidate index; immutable version assets can be cached. Never place SSH credentials in the repository.
+Verify both the landing URL and /games/deadthrottle/releases/<tag>/ return HTTP 200, then play in a real browser. No server credentials are stored in the repository. Server deployment is not automated remotely because SSH access has not been established.
 
-The alpha release workflow builds and tests a new package.json version on main, creates a GitHub prerelease with a ZIP and SHA256 checksum, and leaves existing release versions unchanged. It also supports manual dispatch. Increment the package version for a new release. Server access and deployment credentials are not configured.
+GitHub CI runs Node tests, production build and Chromium smoke test. Release workflow publishes a new prerelease only after those checks. Real-device/human playtesting is still required.

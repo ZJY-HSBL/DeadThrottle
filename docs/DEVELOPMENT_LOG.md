@@ -1,5 +1,13 @@
 # Development log
 
+## 2026-12-06 — v0.2.0-alpha
+
+- Added original Web Audio synthesis, impact feedback and HUD speed.
+- Infected now use impact-dependent health, cooldown and limited lifetime separated stylized sprite parts.
+- Added Chromium browser smoke test and screenshots in CI, release gating, immutable server deployment script.
+- CI results pending; server SSH is not accessible from the current environment. No server changes have been made.
+- Artwork is still engineering-stage vector art; no claim of commercial-quality visuals.
+
 ## 2026-12-06 — v0.1.0-alpha
 
 - Initialized Vite modular game, Matter.js fixed-step physics, custom Canvas renderer.

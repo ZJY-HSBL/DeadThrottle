@@ -1,0 +1,25 @@
+import {test,expect} from '@playwright/test';
+test('built game: workshop, purchase, driving, pause, settlement and persistence',async({page})=>{
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.goto('/');await page.getByRole('button',{name:'Enter workshop'}).click();
+  await expect(page.locator('.cash')).toContainText('$ 120');
+  await page.locator('[data-up="fuel"]').click();
+  await expect(page.locator('.cash')).toContainText('$ 50');
+  await page.screenshot({path:'test-results/workshop.png'});
+  await page.getByRole('button',{name:'Drive'}).click();
+  await expect(page.locator('#hud')).toBeVisible();
+  await page.keyboard.down('ArrowUp');
+  await expect.poll(async()=>Number.parseFloat(await page.locator('#fuel').evaluate(el=>el.style.width))).toBeLessThan(99);
+  await page.keyboard.up('ArrowUp');
+  await page.screenshot({path:'test-results/driving.png'});
+  await page.getByRole('button',{name:'Pause'}).click();
+  await expect(page.getByRole('heading',{name:'PAUSED'})).toBeVisible();
+  await page.getByRole('button',{name:'End run'}).click();
+  await expect(page.getByRole('button',{name:'Return to workshop'})).toBeVisible();
+  await page.getByRole('button',{name:'Return to workshop'}).click();
+  await expect(page.locator('.cash')).toContainText('DAY 2');
+  await page.reload();
+  await page.getByRole('button',{name:'Enter workshop'}).click();
+  await expect(page.locator('.cash')).toContainText('DAY 2');
+  expect(errors).toEqual([]);
+});
