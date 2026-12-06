@@ -6,7 +6,7 @@
 
 A side-scrolling vehicular survival game about a last road out of a collapsed industrial wasteland. Push through infected territory, salvage cash, rebuild your vehicle, and fight for another mile.
 
-## Current build — v0.7.1-alpha
+## Current build — v0.8.0-alpha
 
 Engineering alpha: layered vehicle artwork, fixed-step vehicle physics, moving infected, stylized detachable parts, synthesized dynamic engine and impact sound, fuel-limited runs, garage upgrades and persistent progress. This is an alpha, not a finished commercial release.
 
@@ -35,3 +35,7 @@ Original project assets; commercial distribution rights reserved. Third-party li
 The v1 raster art pack is separately distributed; install it once on the server or unpack it under `public/art-pack/v1/` for local builds. The game automatically detects it and otherwise uses legacy art. See deployment documentation. The GitHub ZIP is code-only and does not include the separate binary artwork.
 
 The optional `DeadThrottle-WorldPack-v1.zip` contains twelve distinct route backgrounds. Four are panoramic source images; eight are low-resolution interim concept crops. Install the pack once into `art-pack/world-v1/` on the server or `public/art-pack/world-v1/` locally. It is separately distributed, not embedded in the GitHub release.
+
+## Fleet art v2
+
+Separate optional FleetPack-v2 contains six wheel-less raster bodies, six maximum-build concept previews (not gameplay sprites), and a 2172×724 camp panorama. The renderer uses explicit axle anchors and independent physics wheels. Vehicle ownership now depends only on cash; each vehicle has its own upgrades. Older shared upgrades are assigned to the active car on migration, not duplicated.

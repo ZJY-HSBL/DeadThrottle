@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.0-alpha — 2026-12-06
+
+- Removed chapter restrictions from vehicle purchases, isolated each vehicle's upgrades and retained previous owned cars/cash/stages.
+- Added live analog speed and fuel instrument cluster, reserve alert, digital readings and auxiliary indicators.
+- Optional FleetPack-v2 adds six independent raster body textures with measured axle anchors and vehicle-dependent layered upgrades, six maximum-build concept previews and one native-resolution camp panorama. Reduced background enlargement; remaining stage art still requires HD replacement.
+- Added ownership, save migration, dial and anchor tests; actual art and real-device rendering acceptance pending.
+
 ## 0.7.1-alpha — 2026-12-06
 
 - Preserve panoramic art aspect ratios in scrolling backgrounds and display world pack installation status.

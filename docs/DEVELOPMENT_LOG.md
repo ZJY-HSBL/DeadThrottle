@@ -1,5 +1,9 @@
 # Development log
 
+## 2026-12-06 — v0.8.0-alpha
+
+Reviewed Earn to Die gameplay description and separated vehicle purchases from route unlocks. Each car has its own upgrade state; former shared upgrades migrate to active car only. Added real-time SVG instrument cluster with 0–360 km/h scale, fuel needle and low-fuel alert. Game speed derived from 60 Hz, ten world pixels/metre. Generated wheel-less body sheet, cropped six raster vehicles and calibrated axle anchors; full-upgrade portraits are concept-only, modular gameplay upgrades depend on car geometry and levels. New camp panorama is 2172×724; other 11 backgrounds remain interim, no claim of HD completion. Fleet art is distributed separately, no server changes. Tests pending.
+
 ## 2026-12-06 — v0.7.1-alpha
 
 Prepared twelve distinct stage background files; four authored wide images and eight low-resolution concept-art crops. Rejected generated UI collages as full game scenes; clean scene crop placeholders only. Corrected panorama aspect ratios, added pack status and secure installer. v0.7.0 CI and prerelease succeeded; v0.7.1 checks pending. Binary package separately distributed. No server changes.

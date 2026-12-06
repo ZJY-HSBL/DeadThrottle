@@ -17,3 +17,7 @@ The current connector cannot upload local binary art into GitHub; the release ar
 ## World background pack (v0.7.1+)
 
 `DeadThrottle-WorldPack-v1.zip`, SHA256 `ef97a16360000a0201c91f9a2f74f8abf20849a4d6145d67beb290c307006c98`. Copy once to `/home/ubuntu/`. Use `scripts/install-world-pack.sh /home/ubuntu/DeadThrottle-WorldPack-v1.zip` with sudo. The installer verifies archive hash and each of the 12 named images, then publishes `/var/www/games/deadthrottle/art-pack/world-v1/` atomically. The new world art is optional and independent of the previous HD art pack. Four wide panoramas and eight interim concept crops, not finished production art. No Nginx changes needed.
+
+## FleetPack-v2 (v0.8+)
+
+Upload `DeadThrottle-FleetPack-v2.zip` once, verify SHA256 `1583bfb11495b5988f09b2e3f159a6559a6ec61494531b60d2be997c5909a005`, extract into `/var/www/games/deadthrottle/art-pack/fleet-v2/`, and grant read access. Contains manifest, six wheel-less raster bodies, six concept previews and new camp background. Existing art packs remain compatible. No nginx changes.
