@@ -1,9 +1,14 @@
-name: Release
+name: Alpha release
 on:
   push:
-    tags: ['v*']
+    branches: [main]
+    paths: ['package.json', '.github/workflows/release.yml']
+  workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: deadthrottle-alpha-release
+  cancel-in-progress: false
 jobs:
   release:
     runs-on: ubuntu-latest
@@ -17,6 +22,13 @@ jobs:
       - run: npm run build
       - run: cd dist && zip -qr ../deadthrottle-web.zip .
       - run: sha256sum deadthrottle-web.zip > SHA256SUMS
-      - run: gh release create "$GITHUB_REF_NAME" deadthrottle-web.zip SHA256SUMS --generate-notes --prerelease
+      - name: Publish tested alpha if version is new
         env:
           GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="v$(node -p "require('./package.json').version")"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            echo "Version already published; preserving immutable release."
+          else
+            gh release create "$TAG" deadthrottle-web.zip SHA256SUMS --target "$GITHUB_SHA" --title "DeadThrottle $TAG" --notes "Engineering alpha. Automated tests and build passed; production art and real-browser playtesting remain outstanding. Not a commercial release." --prerelease
+          fi
