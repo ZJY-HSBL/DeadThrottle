@@ -13,3 +13,7 @@ GitHub CI runs Node tests, production build and Chromium smoke test. Release wor
 Download the separately delivered `DeadThrottle-ArtPack-v1.zip`. Upload once to `/home/ubuntu/`. Run `sudo bash scripts/install-art-pack.sh /home/ubuntu/DeadThrottle-ArtPack-v1.zip` using the script from this revision. It verifies the whole archive and every sprite, and installs to `/var/www/games/deadthrottle/art-pack/v1/`, outside the immutable releases. Future compatible game versions reuse it. For local testing, unpack directly under `public/art-pack/v1/`. Art pack v1 SHA256: `3c47db4dfc23cd06d608ab9d6d095f79771bd840180ec5258afa7b425bc832d3`.
 
 The current connector cannot upload local binary art into GitHub; the release archive is code-only. Browser tests use fixture images to exercise the loader. The actual art pack is independently validated, not yet installed or browser-tested on production.
+
+## World background pack (v0.7.1+)
+
+`DeadThrottle-WorldPack-v1.zip`, SHA256 `ef97a16360000a0201c91f9a2f74f8abf20849a4d6145d67beb290c307006c98`. Copy once to `/home/ubuntu/`. Use `scripts/install-world-pack.sh /home/ubuntu/DeadThrottle-WorldPack-v1.zip` with sudo. The installer verifies archive hash and each of the 12 named images, then publishes `/var/www/games/deadthrottle/art-pack/world-v1/` atomically. The new world art is optional and independent of the previous HD art pack. Four wide panoramas and eight interim concept crops, not finished production art. No Nginx changes needed.

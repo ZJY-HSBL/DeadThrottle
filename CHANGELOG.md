@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.1-alpha — 2026-12-06
+
+- Preserve panoramic art aspect ratios in scrolling backgrounds and display world pack installation status.
+- Add manifest validation and a checksum-verified installer for twelve separately distributed stage images (four panoramas, eight interim concept crops).
+- Full-resolution late-stage art and on-device visual verification remain pending.
+
 ## 0.7.0-alpha — 2026-12-06
 
 - Reworked the 12-stage campaign into one 71.5 km inland-to-coast route with a connected map, longer runs, rougher terrain and real collision gaps with approach ramps.

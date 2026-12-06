@@ -1,5 +1,9 @@
 # Development log
 
+## 2026-12-06 — v0.7.1-alpha
+
+Prepared twelve distinct stage background files; four authored wide images and eight low-resolution concept-art crops. Rejected generated UI collages as full game scenes; clean scene crop placeholders only. Corrected panorama aspect ratios, added pack status and secure installer. v0.7.0 CI and prerelease succeeded; v0.7.1 checks pending. Binary package separately distributed. No server changes.
+
 ## 2026-12-06 — v0.7.0-alpha
 
 Implemented contiguous 12-route world map (71.5 km), gap collision removal and approach ramps, sand/oil grip, six vehicle profiles and purchase UI, ten upgrade levels, tougher difficulty, stars and stage-specific time budgets. Long maps stream nearby physics bodies. Art loader supports dedicated world-v1 backgrounds; current vehicle additions are interim textured vectors, not final raster sprites. Cash/upgrades preserved; old campaign completion reset due to changed map geography. No server changes. CI and full playthrough pending.
