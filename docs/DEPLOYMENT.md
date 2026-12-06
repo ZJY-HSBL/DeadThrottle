@@ -25,3 +25,7 @@ Upload `DeadThrottle-FleetPack-v2.zip` once, verify SHA256 `1583bfb11495b5988f09
 ## UpgradePack-v3 (v0.8.1+)
 
 SHA256 `04777f12c282505da00bfa856b7dabd06fe66322c329f5f658e4f222f1752b9f`. Install into `/var/www/games/deadthrottle/art-pack/upgrades-v3/` alongside installed FleetPack-v2. Includes 36 WebP sprites and measured anchors in manifest. Do not delete v1 or fleet-v2. New game requires no nginx changes. With new pack absent, calibrated old part mounting is still used for installed HD bodies.
+
+## CharacterPack-v1 (v0.9+)
+
+Upload `DeadThrottle-CharacterPack-v1.zip` into `/home/ubuntu/`. Archive SHA256 `7b677a6f63df4cef71e71c3487767ffcbfb6928111da376fafa7e109f5440c33`. Extract into `/var/www/games/deadthrottle/art-pack/characters-v1/`; grant read access. Twelve transparent WebP sprites plus manifest. FleetPack-v2 is required for visible calibrated cabin driver. Existing game assets remain intact. No nginx changes.

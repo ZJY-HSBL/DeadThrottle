@@ -1,5 +1,9 @@
 # Development log
 
+## 2026-12-06 — v0.9.0-alpha
+
+Processed approved character sheets into 12 alpha WebP sprites; corrected background extraction that initially removed dark clothing. Calibrated six actual FleetPack-v2 cabin polygons and composed offline previews. Added displacement-driven two-pose infected display, four driver poses and clipped cabin drawing; preserved physics, economy and saves. Existing fragment effects unchanged. Added manifest, pose and clipping tests, browser fixture. CharacterPack-v1 separately distributed, no server deployment yet.
+
 ## 2026-12-06 — v0.8.2-alpha
 
 Corrected garage preview ground baseline to y=535, matching the installed workshop image and previous hatchback wheel-bottom height. The v0.8.1 calibration pack is unchanged. CI pending; no production deployment.

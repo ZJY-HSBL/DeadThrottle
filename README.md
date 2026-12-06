@@ -6,7 +6,7 @@
 
 A side-scrolling vehicular survival game about a last road out of a collapsed industrial wasteland. Push through infected territory, salvage cash, rebuild your vehicle, and fight for another mile.
 
-## Current build — v0.8.2-alpha
+## Current build — v0.9.0-alpha
 
 Engineering alpha: layered vehicle artwork, fixed-step vehicle physics, moving infected, stylized detachable parts, synthesized dynamic engine and impact sound, fuel-limited runs, garage upgrades and persistent progress. This is an alpha, not a finished commercial release.
 
@@ -41,3 +41,5 @@ The optional `DeadThrottle-WorldPack-v1.zip` contains twelve distinct route back
 Separate optional FleetPack-v2 contains six wheel-less raster bodies, six maximum-build concept previews (not gameplay sprites), and a 2172×724 camp panorama. The renderer uses explicit axle anchors and independent physics wheels. Vehicle ownership now depends only on cash; each vehicle has its own upgrades. Older shared upgrades are assigned to the active car on migration, not duplicated.
 
 UpgradePack-v3 contains 36 unique original raster part sprites (six per vehicle), 30 measured body mounting points, and source-alpha part contact anchors. It requires FleetPack-v2 for calibrated bodies. Without the new pack, legacy raster parts use the corrected attachment coordinates; no fake rectangle engine is drawn on HD bodies. Upgrade levels scale the parts, not the contact coordinates. Vehicle-specific tires rotate with the existing physics wheels. Full new art is separately distributed.
+
+CharacterPack-v1 adds four raster infected appearances with two state poses each, plus a four-pose survivor driver. Driver is clipped to six calibrated FleetPack-v2 cabin windows, follows the chassis, and reacts to throttle/brake/boost/impact. The pack is separate; two-pose infected motion is not a full walk cycle, and old physical fragment effects remain unchanged.

@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.9.0-alpha — 2026-12-06
+
+- Add optional 12-texture character pack with four infected appearances, idle/action poses, and a four-pose survivor driver.
+- Bind infected art to existing facing, gait, attack and heavy classification; preserve enemy physics and difficulty.
+- Clip driver to six calibrated cabin polygons and switch poses using throttle, brake, boost and impact state. Preserve old art fallback and save data.
+- Character sheets are two-pose approximations, not full frame-by-frame animation. Separate binary pack; production visual acceptance pending.
+
 ## 0.8.2-alpha — 2026-12-06
 
 - Align wheel bottoms to the workshop platform baseline at y=535 for every vehicle preview, including larger tires and trucks; preserve calibrated attachments from v0.8.1.
