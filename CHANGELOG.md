@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.7.0-alpha — 2026-12-06
+
+- Reworked the 12-stage campaign into one 71.5 km inland-to-coast route with a connected map, longer runs, rougher terrain and real collision gaps with approach ramps.
+- Six purchasable vehicles with distinct geometry and performance; six shared upgrade tracks now have 10 levels. Added stars and stronger difficulty modifiers, sand/oil traction effects and simulation streaming.
+- Added per-stage background asset loader and interim vector vehicle art. Dedicated illustrated stage backgrounds are not yet bundled. Prior campaign unlocks reset because route geography changed; money and upgrades are preserved.
+- Tests pending; full campaign completion, bridge tuning and production visual acceptance not yet established.
+
 ## 0.6.0-alpha — 2026-12-06
 
 - Twelve campaign routes with authored terrain profiles, distinct lengths, enemy density, obstacle distribution, supplies and tint.

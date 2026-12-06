@@ -16,6 +16,6 @@ export function evaluateRun(m,s,dt){
  if(m.overturned>=4)return 'rollover';
  if(s.fuel<=0&&s.boost<=0&&m.stopped>=2.2)return 'fuel';
  if(m.stuck>=9)return 'stuck';
- if(s.elapsed>=240)return 'timeout';
+ if(s.elapsed>=(s.timeLimit??240))return 'timeout';
  return null;
 }

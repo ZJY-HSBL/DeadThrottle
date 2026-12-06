@@ -1,5 +1,9 @@
 # Development log
 
+## 2026-12-06 — v0.7.0-alpha
+
+Implemented contiguous 12-route world map (71.5 km), gap collision removal and approach ramps, sand/oil grip, six vehicle profiles and purchase UI, ten upgrade levels, tougher difficulty, stars and stage-specific time budgets. Long maps stream nearby physics bodies. Art loader supports dedicated world-v1 backgrounds; current vehicle additions are interim textured vectors, not final raster sprites. Cash/upgrades preserved; old campaign completion reset due to changed map geography. No server changes. CI and full playthrough pending.
+
 ## 2026-12-06 — v0.6.0-alpha
 
 Expanded from one route to 12 authored terrain configurations and three difficulty settings. Hard is the default. Added encounter clusters, progression migration, stage records, unlocks and one-time difficulty-specific clear bonuses, plus campaign and physics regression tests. All routes reuse the existing art pack with tint differences rather than independent illustrations. Full campaign balance and completion testing pending; no server changes.
