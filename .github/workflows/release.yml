@@ -2,7 +2,7 @@ name: Alpha release
 on:
   push:
     branches: [main]
-    paths: ['package.json', '.github/workflows/release.yml']
+    paths: ['package.json', '.github/workflows/release.yml', 'src/**', 'tests/**', 'public/**']
   workflow_dispatch:
 permissions:
   contents: write
