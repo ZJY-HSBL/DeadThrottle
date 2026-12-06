@@ -1,5 +1,9 @@
 # Development log
 
+## 2026-12-06 — v0.8.2-alpha
+
+Corrected garage preview ground baseline to y=535, matching the installed workshop image and previous hatchback wheel-bottom height. The v0.8.1 calibration pack is unchanged. CI pending; no production deployment.
+
 ## 2026-12-06 — v0.8.1-alpha
 
 User screenshot showed floating turret, fuel tank, bumper and placeholder engine. Measured the actual alpha silhouette of each of six HD bodies and the actual contact point of each of 36 new vehicle-specific upgrade sprites. Replaced top-edge offsets with exact body-space anchor mapping; all ten levels preserve contact. Added per-car shop icons, upgraded wheels and corrected garage stance. Independently composed and visually inspected six cars at levels 3 and 10. Assets remain separate from code release due to binary transfer limits; no production deployment. Individual levels resize each car's own part artwork, not ten separately drawn pieces per part. CI pending.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.8.2-alpha — 2026-12-06
+
+- Align wheel bottoms to the workshop platform baseline at y=535 for every vehicle preview, including larger tires and trucks; preserve calibrated attachments from v0.8.1.
+
 ## 0.8.1-alpha — 2026-12-06
 
 - Fix floating attachments: use measured vehicle-body mounting coordinates and sprite contact anchors rather than bounding-box top/width offsets.
