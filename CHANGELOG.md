@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.10.3-alpha — 2026-12-07
+
+- Constrain suspension travel in chassis-local coordinates, correct severe terrain penetration without horizontal teleport, and add a visible driving build stamp.
+- Reduce accidental overlapping obstacles, allow sustained pushing to wear movable breakables, and add grounded low-speed hill assistance. Retain immovable concrete and legitimate failure conditions.
+- Previous v0.10.2 route run cleared 10/12; stage 9 stuck at 7095m, stage 11 at 3653m. New simulation and all-vehicle axle regression pending.
+
 ## 0.10.2-alpha — 2026-12-07
 
 - Fill the driving backdrop to screen height; shrink and ground illustrated facades, remove invisible overhead collisions from decorative structures, align camera shake, separate road skin from terrain fill.

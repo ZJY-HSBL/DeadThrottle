@@ -1,5 +1,9 @@
 # Development log
 
+## 2026-12-07 — v0.10.3-alpha / chassis and remaining stuck points
+
+v0.10.2 release published; build/test green after fixture correction. Full route report cleared 10/12 (stage 9 stuck at 7095m amidst overlapping concrete/crate/barricade; stage 11 stuck at 3653m near bypass ascent, no props within 160px). Player screenshots still show the pre-0.10.2 360km/h dial and horizon seam, plus displaced wheels. Replace radial-only suspension limit with chassis-local bounded compression and extension, iterative mass-weighted correction, limited vertical penetration recovery. Add sustained contact wear for breakables, slope-dependent grounded low-speed force, prop separation and build identifier in HUD. Six-vehicle displaced-axle test and full route re-run requested. No new assets or server changes; real browser validation remains outstanding.
+
 ## 2026-12-07 — v0.10.2-alpha / visual composition and explosive hazards
 
 Previous full-route run: 6/12 cleared. Stuck at stage 7 4652m, 8 4338m, 9 6633m, 10 4606m, 11 3663m, 12 8218m; fuel/health remained. Player screenshot showed hard horizon seam from fixed backdrop height, oversized facade and repeated asphalt. Corrected background coverage, facade scale/grounding, road texture band and shake ordering. Decorative buildings no longer have hidden overhead blockers; true overhead obstacle art/collision matching remains future work. Added game-only barrel blast system, deterministic trigger queue, auto-gun nearest target, range damage, chained effects, capped particles and low-frequency sound. Improved low-speed grounded propulsion, lighter wreck/cargo and spaced clusters, one-way deck access. Re-run full simulation with exact failure diagnostics, not yet confirmed. Continue from actual CI reports. No server configuration changes.
