@@ -1,5 +1,9 @@
 # Development log
 
+## 2026-12-07 — v0.10.0-alpha / first route overhaul
+
+Replaced the fixed chassis boost force with mass-scaled bounded thrust applied across chassis and wheels, with ten-level profile. Added 48 geographically themed route sections, structures and overhead collision, independent obstacle clusters, road props and section HUD; reused installed art and interim structural drawing, with clearance and gap exclusion checks. Added actual fixed-step comparison regression and authored route tests. No save reset or server changes. Still outstanding: full route playthrough, independently illustrated sections, recoverable bridge routes, collapsing bridge dynamics, and production visual acceptance. Canonical site is https://deadthrottle.haishengbulang.cn/ . Continue from repository logs and current main, preserve immutable release tags.
+
 ## 2026-12-07 — Dedicated domain deployment infrastructure
 
 Added one-time dedicated Nginx/TLS setup, atomic stable root index with immutable versioned asset base, persistent deploy command, retry-all-errors HTTP/1.1 downloads, and explicit localStorage origin migration page. Old site and shared art directories retained. DNS, HTTPS certificate and remote server activation still require operator access. No gameplay version bump.

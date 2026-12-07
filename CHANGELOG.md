@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.10.0-alpha — 2026-12-07
+
+- Mass-scaled propulsion with level-specific reserve and target speed, forward force applied to the full suspended vehicle, no direct velocity teleport. Boost indicators, longer exhaust, sound and speed streaks.
+- 48 authored route sections across twelve stages; themed building passages with overhead-only collision and minimum 201 px clearance, independent obstacle clusters, wrecks, cargo, fences, pipes and rubble. Keep approach and landing zones free of new clusters.
+- Reuse existing raster assets plus intermediate structural compositions; full bespoke section art, collapsible bridges, alternate routes and all-stage playthrough acceptance remain pending.
+
 ## 0.9.1-alpha — 2026-12-07
 
 - Replace the schematic campaign presentation with an optional original cinematic wasteland panorama, calibrated stage nodes and curved dynamic route segments.

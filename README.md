@@ -6,13 +6,13 @@
 
 A side-scrolling vehicular survival game about a last road out of a collapsed industrial wasteland. Push through infected territory, salvage cash, rebuild your vehicle, and fight for another mile.
 
-## Current build — v0.9.1-alpha
+## Current build — v0.10.0-alpha
 
 Engineering alpha: layered vehicle artwork, fixed-step vehicle physics, moving infected, stylized detachable parts, synthesized dynamic engine and impact sound, fuel-limited runs, garage upgrades and persistent progress. This is an alpha, not a finished commercial release.
 
 ## Production website
 
-Planned permanent entry: https://deadthrottle.haishengbulang.cn/ (pending DNS and server activation). The legacy API-hosted entry remains available. See [deployment](docs/DEPLOYMENT.md) for setup and local save transfer.
+Permanent entry: https://deadthrottle.haishengbulang.cn/ . DNS and HTTPS configured by operator; browser acceptance remains pending. The legacy API-hosted entry remains available. See [deployment](docs/DEPLOYMENT.md) for setup and local save transfer.
 
 ## Run
 
