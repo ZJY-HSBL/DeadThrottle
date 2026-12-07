@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.10.4-alpha — 2026-12-08
+
+- Rebuild audio with three-oscillator vehicle-specific engine, speed/load-dependent wind and tire layers, twelve themed ambient noise profiles and continuous jet layer. Add boost transition, gear, landing, skid, infected proximity, bridge warning/fall, ignition, ammunition and fuel alerts, and result cues.
+- Reuse one noise buffer, cap simultaneous one-shot voices, apply master compression, persist mute and fade driving layers during pause/menu. No external recordings, no server changes, no gameplay changes. Listening acceptance pending.
+
 ## 0.10.3-alpha — 2026-12-07
 
 - Constrain suspension travel in chassis-local coordinates, correct severe terrain penetration without horizontal teleport, and add a visible driving build stamp.

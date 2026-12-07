@@ -1,5 +1,9 @@
 # Development log
 
+## 2026-12-08 — v0.10.4-alpha / dynamic audio pass
+
+Expanded Web Audio graph to vehicle-specific engine layers, independent continuous wind/road/jet/ambient layers, event synthesis, cached noise, voice budget and compressor. Added real simulation event transitions, persistent mute, pause/menu fade and mix regression tests. All effects are procedural approximations; no licensed sample packs, recorded ambience or music. Physical simulation unchanged. Human listening and production verification remain pending. Canonical deployment uses fixed domain and existing deploy command.
+
 ## 2026-12-07 — v0.10.3-alpha / chassis and remaining stuck points
 
 v0.10.2 release published; build/test green after fixture correction. Full route report cleared 10/12 (stage 9 stuck at 7095m amidst overlapping concrete/crate/barricade; stage 11 stuck at 3653m near bypass ascent, no props within 160px). Player screenshots still show the pre-0.10.2 360km/h dial and horizon seam, plus displaced wheels. Replace radial-only suspension limit with chassis-local bounded compression and extension, iterative mass-weighted correction, limited vertical penetration recovery. Add sustained contact wear for breakables, slope-dependent grounded low-speed force, prop separation and build identifier in HUD. Six-vehicle displaced-axle test and full route re-run requested. No new assets or server changes; real browser validation remains outstanding.
