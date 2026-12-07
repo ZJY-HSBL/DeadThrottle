@@ -1,5 +1,13 @@
 # Deployment
 
+## Dedicated domain (one-time activation)
+
+Permanent intended URL: https://deadthrottle.haishengbulang.cn/ . DNS A record: `deadthrottle` → `124.222.68.175`. Ensure inbound TCP 80/443 and an installed Certbot with webroot support. Download and inspect `scripts/setup-domain.sh`, upload it to the server, then run `sudo bash /home/ubuntu/setup-domain.sh`. It detects the currently installed release from the legacy landing page, replaces the old deployment command with a compatible version, creates a dedicated Nginx server block only, obtains a dedicated TLS certificate, checks Nginx and reverts that block on configuration failure. It does not redirect or modify unrelated sites. Verify the new URL after activation; no claim of DNS or live server activation is made by this commit.
+
+Future updates: `sudo deadthrottle-deploy vX.Y.Z-alpha` (or the updated `/tmp/deadthrottle-deploy.sh`). Roll back using a prior installed tag. The new root serves a no-store atomic index containing a versioned HTML base, so the address stays fixed and existing open tabs can still retrieve immutable release assets. Shared art packs remain under the same physical directory. The old URL retains its existing version redirect.
+
+Browser localStorage is origin-isolated. In the same browser, export from https://api.haishengbulang.cn/games/deadthrottle/save-transfer.html and copy the text into https://deadthrottle.haishengbulang.cn/save-transfer.html; import explicitly, then close other game tabs and reopen. Existing destination save is backed up if overwritten. No data is sent to a server. Do not import an untrusted save. 
+
 The independent production entry is https://api.haishengbulang.cn/games/deadthrottle/ . Existing /games/desert-escape/ stays untouched. Assumes the existing Nginx /games/ static root is /var/www.
 
 On Ubuntu, download and inspect scripts/deploy-release.sh from the repository, then run with sudo and a published release tag. Requires curl, python3, sha256sum, flock. It downloads the GitHub Release ZIP, checks SHA256, rejects unsafe paths, stages extraction, checks key files, publishes an immutable release directory and atomically replaces only the DeadThrottle landing page. The landing page redirects to a version-specific path so old clients retain their assets. Re-run with a previous tag to roll back.

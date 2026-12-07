@@ -10,6 +10,10 @@ A side-scrolling vehicular survival game about a last road out of a collapsed in
 
 Engineering alpha: layered vehicle artwork, fixed-step vehicle physics, moving infected, stylized detachable parts, synthesized dynamic engine and impact sound, fuel-limited runs, garage upgrades and persistent progress. This is an alpha, not a finished commercial release.
 
+## Production website
+
+Planned permanent entry: https://deadthrottle.haishengbulang.cn/ (pending DNS and server activation). The legacy API-hosted entry remains available. See [deployment](docs/DEPLOYMENT.md) for setup and local save transfer.
+
 ## Run
 
 Node.js 22 recommended.

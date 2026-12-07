@@ -16,11 +16,12 @@ flock 9
 work=$(mktemp -d)
 stage=""
 entry=""
-trap 'rm -rf -- "$work"; if [[ -n "$stage" ]]; then rm -rf -- "$stage"; fi; if [[ -n "$entry" ]]; then rm -f -- "$entry"; fi' EXIT
+site_entry=""
+trap 'rm -rf -- "$work"; if [[ -n "$stage" ]]; then rm -rf -- "$stage"; fi; if [[ -n "$entry" ]]; then rm -f -- "$entry"; fi; if [[ -n "$site_entry" ]]; then rm -f -- "$site_entry"; fi' EXIT
 target="$base/releases/$version"
 if [[ ! -d "$target" ]]; then
-  curl --fail --silent --show-error --location --retry 3 --connect-timeout 15 --max-time 240 "$repo/$version/deadthrottle-web.zip" -o "$work/deadthrottle-web.zip"
-  curl --fail --silent --show-error --location --retry 3 --connect-timeout 15 --max-time 60 "$repo/$version/SHA256SUMS" -o "$work/SHA256SUMS"
+  curl --http1.1 --fail --silent --show-error --location --retry 6 --retry-all-errors --connect-timeout 15 --max-time 240 "$repo/$version/deadthrottle-web.zip" -o "$work/deadthrottle-web.zip"
+  curl --http1.1 --fail --silent --show-error --location --retry 6 --retry-all-errors --connect-timeout 15 --max-time 60 "$repo/$version/SHA256SUMS" -o "$work/SHA256SUMS"
   (cd "$work"; grep -E '^[a-fA-F0-9]{64}  deadthrottle-web\.zip$' SHA256SUMS > expected; sha256sum -c expected)
   stage=$(mktemp -d "$base/releases/.incoming.XXXXXX")
   python3 - "$work/deadthrottle-web.zip" "$stage" <<'PY'
@@ -40,6 +41,23 @@ PY
   stage=""
 fi
 [[ ! -L "$target" && -s "$target/index.html" && -d "$target/assets" && -s "$target/art/logo.svg" ]] || { echo "Invalid release directory" >&2; exit 1; }
+# The dedicated hostname serves an atomic stable index with a versioned HTML base.
+# Old tabs retain access to their original immutable assets.
+[[ ! -L "$base/site" ]] || { echo "Refusing symlink site root" >&2; exit 1; }
+install -d -m 755 "$base/site"
+site_entry=$(mktemp "$base/site/.index.XXXXXX")
+python3 - "$target/index.html" "$site_entry" "$version" <<'PY'
+import pathlib,re,sys
+src,dst,version=sys.argv[1:]
+html=pathlib.Path(src).read_text(encoding='utf-8')
+if re.search(r'<base\b',html,re.I): raise SystemExit('Unexpected existing base element')
+html,count=re.subn(r'(<head\b[^>]*>)',lambda m:m[0]+'\n<base href="/releases/'+version+'/">',html,count=1,flags=re.I)
+if count!=1: raise SystemExit('Release HTML missing head')
+pathlib.Path(dst).write_text(html,encoding='utf-8')
+PY
+chmod 644 "$site_entry"
+mv -T "$site_entry" "$base/site/index.html"
+site_entry=""
 entry=$(mktemp "$base/.index.XXXXXX")
 cat > "$entry" <<HTML
 <!doctype html><html lang="en"><meta charset="utf-8"><meta http-equiv="refresh" content="0;url=./releases/$version/"><meta name="viewport" content="width=device-width"><title>DeadThrottle</title><p><a href="./releases/$version/">Launch DeadThrottle $version</a></p></html>
@@ -47,5 +65,6 @@ HTML
 chmod 644 "$entry"
 mv -T "$entry" "$base/index.html"
 entry=""
-printf 'Installed %s. Open https://api.haishengbulang.cn/games/deadthrottle/\n' "$version"
+printf 'Installed %s. Stable domain: https://deadthrottle.haishengbulang.cn/ (after DNS/TLS setup).\n' "$version"
+printf 'Legacy entry: https://api.haishengbulang.cn/games/deadthrottle/\n'
 printf 'Previous release directories retained for rollback. No Nginx configuration changed.\n'

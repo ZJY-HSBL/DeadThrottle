@@ -1,5 +1,9 @@
 # Development log
 
+## 2026-12-07 — Dedicated domain deployment infrastructure
+
+Added one-time dedicated Nginx/TLS setup, atomic stable root index with immutable versioned asset base, persistent deploy command, retry-all-errors HTTP/1.1 downloads, and explicit localStorage origin migration page. Old site and shared art directories retained. DNS, HTTPS certificate and remote server activation still require operator access. No gameplay version bump.
+
 ## 2026-12-07 — v0.9.1-alpha
 
 Prepared a clean AI-generated 1672×941 continuous inland-to-port illustration with no baked UI. Encoded WebP and packed separately. Added validated loading, calibrated geographic node coordinates, curved progress-aware route lines, compact mission details and difficulty controls. Preserved save data and existing node click flow. CI uses a synthetic map fixture; the real illustration has not yet been rendered on production. Binary map pack requires separate upload.
