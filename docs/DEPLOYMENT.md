@@ -41,3 +41,7 @@ Upload `DeadThrottle-CharacterPack-v1.zip` into `/home/ubuntu/`. Archive SHA256 
 ## CampaignMap-v1 (v0.9.1+)
 
 Upload `DeadThrottle-CampaignMap-v1.zip` to `/home/ubuntu/`. Archive SHA256 `239badcbf8f81ba07a386078331d3000ba0ed061fecb35db4b553b350690f1f4`. Extract to `/var/www/games/deadthrottle/art-pack/campaign-map-v1/`, grant read access and reload. Contains `campaign-map.webp` (1672×941) and `manifest.json`. Old packs remain intact; no nginx changes. The binary image is distributed separately from the source release.
+
+## SiegePack-v1 (0.10.1+)
+
+`DeadThrottle-SiegePack-v1.zip` SHA256 `419274355ba803a345df79e35877a9d90cf98171b57cea3f6457d4965eb3a566`. Extract into `/var/www/games/deadthrottle/art-pack/siege-v1/`, grant read permissions. 44 WebP images and a manifest. Existing fleet and upgrade packs supply calibrated body mount points; do not delete them. Uses same stable domain. Without pack, fallback drawings remain. Individual asset integrity was recorded in manifest; browser loader checks declared dimensions.

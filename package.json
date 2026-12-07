@@ -1,6 +1,6 @@
 {
   "name": "deadthrottle",
-  "version": "0.10.0-alpha",
+  "version": "0.10.1-alpha",
   "private": true,
   "type": "module",
   "scripts": {
@@ -8,7 +8,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "node --test tests/*.test.js",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "test:routes": "node scripts/route-playthrough.mjs"
   },
   "dependencies": {
     "matter-js": "0.20.0"

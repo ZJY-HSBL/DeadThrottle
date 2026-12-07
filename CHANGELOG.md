@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.10.1-alpha — 2026-12-07
+
+- Optional SiegePack-v1, 44 cropped HD images; 3 distinct equipment tiers and new building, wreck and bridge imagery. Garage previews show next upgrade tier; existing calibrated body mounts retained.
+- Physical upper decks with warning and falling segments, alternate initially broken gaps, continuous lower bypass and climbable wreck piles. Released deck fragments become sensors to avoid trapping the car; no free-form rigid-body wreck stacking yet.
+- Add all-stage fixed-step maximum-build normal-mode playthrough workflow. It reports actual failures and is not a claim of all-stage clearance. Full art installed browser acceptance pending.
+
 ## 0.10.0-alpha — 2026-12-07
 
 - Mass-scaled propulsion with level-specific reserve and target speed, forward force applied to the full suspended vehicle, no direct velocity teleport. Boost indicators, longer exhaust, sound and speed streaks.

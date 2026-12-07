@@ -1,5 +1,9 @@
 # Development log
 
+## 2026-12-07 — v0.10.1-alpha / siege environment
+
+44 transparent WebP crops produced from four original generated sheets. Three equipment appearances, shared tiers across six vehicles (old vehicle-specific mounts retained). Introduced bridge segment warning/falling states, continuous lower bypass, climbable wreck pile profiles, asset-backed building composition and independent full-route physical simulation workflow. Falling deck sensors are a deliberate anti-trap simplification, wreck slopes are fixed terrain rather than fully dynamic stacked rigid bodies. Geometry and state regression tests added; full-route success, real sprite mounting and production visual acceptance not yet confirmed. Separate binary asset install required. Next: use actual route report to balance fuel, obstacles and vehicle handling; refine bridge art and collision matching, dynamic wreck clusters, individual vehicle equipment silhouettes.
+
 ## 2026-12-07 — v0.10.0-alpha / first route overhaul
 
 Replaced the fixed chassis boost force with mass-scaled bounded thrust applied across chassis and wheels, with ten-level profile. Added 48 geographically themed route sections, structures and overhead collision, independent obstacle clusters, road props and section HUD; reused installed art and interim structural drawing, with clearance and gap exclusion checks. Added actual fixed-step comparison regression and authored route tests. No save reset or server changes. Still outstanding: full route playthrough, independently illustrated sections, recoverable bridge routes, collapsing bridge dynamics, and production visual acceptance. Canonical site is https://deadthrottle.haishengbulang.cn/ . Continue from repository logs and current main, preserve immutable release tags.
