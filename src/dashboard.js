@@ -1,4 +1,4 @@
-export const MAX_SPEED=360;
+export const MAX_SPEED=600;
 export const clamp01=n=>Math.max(0,Math.min(1,Number.isFinite(n)?n:0));
 export function needleAngle(v,max,start=-130,span=260){return start+span*clamp01(max>0?v/max:0)}
 export function gameSpeed(v){return Math.round(Math.abs(v)*21.6)}

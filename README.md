@@ -6,7 +6,7 @@
 
 A side-scrolling vehicular survival game about a last road out of a collapsed industrial wasteland. Push through infected territory, salvage cash, rebuild your vehicle, and fight for another mile.
 
-## Current build — v0.10.1-alpha
+## Current build — v0.10.2-alpha
 
 Engineering alpha: layered vehicle artwork, fixed-step vehicle physics, moving infected, stylized detachable parts, synthesized dynamic engine and impact sound, fuel-limited runs, garage upgrades and persistent progress. This is an alpha, not a finished commercial release.
 
@@ -53,3 +53,5 @@ CharacterPack-v1 adds four raster infected appearances with two state poses each
 CampaignMap-v1 adds a 1672×941 original wasteland landscape, separate from the live route overlay. Install the separate pack into `art-pack/campaign-map-v1/` on the server or `public/art-pack/campaign-map-v1/` locally. The game retains the schematic fallback if the pack is unavailable. No campaign progression or economy changes.
 
 SiegePack-v1: 44 independently cropped transparent WebP assets, three visual equipment tiers, eight illustrated buildings, modular bridge pieces and wreck piles. Install separately under `art-pack/siege-v1/`. Bridge decks warn then fall, a continuous lower route remains, and climbable wreck slopes are represented by terrain collisions. Full route playthrough is a separate CI workflow; failed runs are not treated as clearance proof.
+
+Explosive red-marked barrels can be triggered by collision or the automatic gun and propagate chain reactions. Arcade area damage affects infected, nearby destructible props and player integrity. Scene backdrop now fills the viewport, structures are smaller midground facades, and road surface is separated from the lower earth layer. No new resource pack required for this build.

@@ -1,5 +1,9 @@
 # Development log
 
+## 2026-12-07 — v0.10.2-alpha / visual composition and explosive hazards
+
+Previous full-route run: 6/12 cleared. Stuck at stage 7 4652m, 8 4338m, 9 6633m, 10 4606m, 11 3663m, 12 8218m; fuel/health remained. Player screenshot showed hard horizon seam from fixed backdrop height, oversized facade and repeated asphalt. Corrected background coverage, facade scale/grounding, road texture band and shake ordering. Decorative buildings no longer have hidden overhead blockers; true overhead obstacle art/collision matching remains future work. Added game-only barrel blast system, deterministic trigger queue, auto-gun nearest target, range damage, chained effects, capped particles and low-frequency sound. Improved low-speed grounded propulsion, lighter wreck/cargo and spaced clusters, one-way deck access. Re-run full simulation with exact failure diagnostics, not yet confirmed. Continue from actual CI reports. No server configuration changes.
+
 ## 2026-12-07 — v0.10.1-alpha / siege environment
 
 44 transparent WebP crops produced from four original generated sheets. Three equipment appearances, shared tiers across six vehicles (old vehicle-specific mounts retained). Introduced bridge segment warning/falling states, continuous lower bypass, climbable wreck pile profiles, asset-backed building composition and independent full-route physical simulation workflow. Falling deck sensors are a deliberate anti-trap simplification, wreck slopes are fixed terrain rather than fully dynamic stacked rigid bodies. Geometry and state regression tests added; full-route success, real sprite mounting and production visual acceptance not yet confirmed. Separate binary asset install required. Next: use actual route report to balance fuel, obstacles and vehicle handling; refine bridge art and collision matching, dynamic wreck clusters, individual vehicle equipment silhouettes.

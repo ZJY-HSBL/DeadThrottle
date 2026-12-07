@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.10.2-alpha — 2026-12-07
+
+- Fill the driving backdrop to screen height; shrink and ground illustrated facades, remove invisible overhead collisions from decorative structures, align camera shake, separate road skin from terrain fill.
+- Explosive barrels: collision and automatic gun targeting, chained detonation, range-falloff damage, smoke/flash/scorch/sound and bounded particles. New hazard pockets outside jump and pile zones.
+- Reduce heavy obstacle mass/height, separate clusters, improve grounded low-speed traction and make upper bridge decks passable from below. Expand all-route failure diagnostics. v0.10.1 test cleared 6/12, failed 7–12 due to stuck; v0.10.2 retest pending. Existing sprites retained; no new art download required.
+
 ## 0.10.1-alpha — 2026-12-07
 
 - Optional SiegePack-v1, 44 cropped HD images; 3 distinct equipment tiers and new building, wreck and bridge imagery. Garage previews show next upgrade tier; existing calibrated body mounts retained.
