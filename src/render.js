@@ -1,6 +1,7 @@
 import {ground,rng,END} from './physics.js';
 import {loadPack,loadImage} from './art-pack.js';
 import {loadVehicleArt,loadStageArt} from './world-art.js';
+import {loadCampaignMap} from './campaign-map.js';
 import {getVehicle} from './vehicles.js';
 import {loadFleetArt,bodyPlacement} from './fleet-art.js';
 import {loadUpgradeArt,mountedParts,tireArt} from './upgrade-art.js';
@@ -8,7 +9,7 @@ import {gapAt,surfaceAt} from './campaign.js';
 import {loadInfectedRig,drawInfectedRig} from './infected-art.js';
 import {loadCharacters,drawCharacter,drawDriver} from './character-art.js';
 const W=1280,H=720;
-export async function loadArt(){const basics=Object.fromEntries(await Promise.all(['hatchback','wheel','logo'].map(async name=>[name,await loadImage(import.meta.env.BASE_URL+'art/'+name+'.svg')])));const [pack,rig,vehicles,stages,fleet,upgrades,characters]=await Promise.all([loadPack(),loadInfectedRig(loadImage),loadVehicleArt(loadImage),loadStageArt(loadImage),loadFleetArt(loadImage),loadUpgradeArt(loadImage),loadCharacters(loadImage)]);if(fleet)stages.camp=fleet.images.camp;return {...basics,pack,rig,vehicles,stages,fleet,upgrades,characters}}
+export async function loadArt(){const basics=Object.fromEntries(await Promise.all(['hatchback','wheel','logo'].map(async name=>[name,await loadImage(import.meta.env.BASE_URL+'art/'+name+'.svg')])));const [pack,rig,vehicles,stages,fleet,upgrades,characters,campaignMap]=await Promise.all([loadPack(),loadInfectedRig(loadImage),loadVehicleArt(loadImage),loadStageArt(loadImage),loadFleetArt(loadImage),loadUpgradeArt(loadImage),loadCharacters(loadImage),loadCampaignMap(loadImage)]);if(fleet)stages.camp=fleet.images.camp;return {...basics,pack,rig,vehicles,stages,fleet,upgrades,characters,campaignMap}}
 function sprite(c,img,x,y,w,h=null){c.drawImage(img,x,y,w,h??w*img.naturalHeight/img.naturalWidth)}
 function mirrored(c,img,x,y,w,h,flip){c.save();c.translate(x+(flip?w:0),y);if(flip)c.scale(-1,1);c.drawImage(img,0,0,w,h);c.restore()}
 function paintedBackdrop(c,art,cam,stage){const unique=art.stages?.[stage.theme],img=unique||art.pack.landscape;const h=unique?Math.min(520,img.naturalHeight):Math.min(580,img.naturalHeight),w=h*img.naturalWidth/img.naturalHeight,offset=cam*.16,start=Math.floor(offset/w),y=0;c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';const sky=c.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#87756b');sky.addColorStop(.64,'#9a8267');sky.addColorStop(1,'#514537');c.fillStyle=sky;c.fillRect(0,0,W,H);for(let n=start;n<=start+Math.ceil(W/w)+1;n++)mirrored(c,img,n*w-offset,y,w,h,n%2!==0);const g=c.createLinearGradient(0,h-45,0,Math.min(H,h+100));g.addColorStop(0,'rgba(103,85,66,0)');g.addColorStop(1,'#665342');c.fillStyle=g;c.fillRect(0,h-45,W,H-h+45)}

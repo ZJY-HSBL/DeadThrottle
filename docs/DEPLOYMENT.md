@@ -29,3 +29,7 @@ SHA256 `04777f12c282505da00bfa856b7dabd06fe66322c329f5f658e4f222f1752b9f`. Insta
 ## CharacterPack-v1 (v0.9+)
 
 Upload `DeadThrottle-CharacterPack-v1.zip` into `/home/ubuntu/`. Archive SHA256 `7b677a6f63df4cef71e71c3487767ffcbfb6928111da376fafa7e109f5440c33`. Extract into `/var/www/games/deadthrottle/art-pack/characters-v1/`; grant read access. Twelve transparent WebP sprites plus manifest. FleetPack-v2 is required for visible calibrated cabin driver. Existing game assets remain intact. No nginx changes.
+
+## CampaignMap-v1 (v0.9.1+)
+
+Upload `DeadThrottle-CampaignMap-v1.zip` to `/home/ubuntu/`. Archive SHA256 `239badcbf8f81ba07a386078331d3000ba0ed061fecb35db4b553b350690f1f4`. Extract to `/var/www/games/deadthrottle/art-pack/campaign-map-v1/`, grant read access and reload. Contains `campaign-map.webp` (1672×941) and `manifest.json`. Old packs remain intact; no nginx changes. The binary image is distributed separately from the source release.

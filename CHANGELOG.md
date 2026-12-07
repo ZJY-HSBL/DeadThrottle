@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.9.1-alpha — 2026-12-07
+
+- Replace the schematic campaign presentation with an optional original cinematic wasteland panorama, calibrated stage nodes and curved dynamic route segments.
+- Rebuild campaign layout with actual difficulty, cash, lock state, stars, distance records and first-clear bonus; preserve direct node selection, bilingual controls and existing save data.
+- Preserve the original image aspect ratio and use an explicit fallback/status if the separate image pack is absent. No driving physics changes. Browser and production visual acceptance pending.
+
 ## 0.9.0-alpha — 2026-12-06
 
 - Add optional 12-texture character pack with four infected appearances, idle/action poses, and a four-pose survivor driver.

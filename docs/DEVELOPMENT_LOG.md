@@ -1,5 +1,9 @@
 # Development log
 
+## 2026-12-07 — v0.9.1-alpha
+
+Prepared a clean AI-generated 1672×941 continuous inland-to-port illustration with no baked UI. Encoded WebP and packed separately. Added validated loading, calibrated geographic node coordinates, curved progress-aware route lines, compact mission details and difficulty controls. Preserved save data and existing node click flow. CI uses a synthetic map fixture; the real illustration has not yet been rendered on production. Binary map pack requires separate upload.
+
 ## 2026-12-06 — v0.9.0-alpha
 
 Processed approved character sheets into 12 alpha WebP sprites; corrected background extraction that initially removed dark clothing. Calibrated six actual FleetPack-v2 cabin polygons and composed offline previews. Added displacement-driven two-pose infected display, four driver poses and clipped cabin drawing; preserved physics, economy and saves. Existing fragment effects unchanged. Added manifest, pose and clipping tests, browser fixture. CharacterPack-v1 separately distributed, no server deployment yet.
