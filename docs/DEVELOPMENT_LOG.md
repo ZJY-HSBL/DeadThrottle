@@ -1,5 +1,9 @@
 # Development log
 
+## 2026-12-08 — v0.14.1-alpha / screenshot-driven defects
+
+Operator screenshots show upright plank blocking a truck, fixed wreck pile art below a bare collision hump, blocky ground texture seams and excessively soft city/rail scenery. Added deck-angle hinge release and steep-plank contact wear, continuous contour-aligned road rendering, clipped/remapped wreck pile art, soil patches and a deterministic midground detail pass. No source background art replacement, no claims of visual acceptance, no changes to saves or economy. Retest the full campaign and all automated tests. Truck-specific user drive behavior still requires real browser playtesting.
+
 ## 2026-12-08 — v0.14.0-alpha / authored encounter pacing
 
 v0.13.0 build, browser tests, full 12-stage route and Release passed. Replaced canonical campaign primary-road random spawns with 48 chapter scores compiled from thirteen hand-authored encounter motifs. Longer stages repeat motifs at controlled spacing; this is not a fully handcrafted coordinate-by-coordinate map. Main road has fixed prop and infected positions, explicit recovery beats, supply caches, and geometry/assembly exclusion checks; random remains for phase and physics feedback. Existing custom-stage generator retained for independent fixtures. HUD shows encounter name and full-route reports include count. No new art, save or economy changes. Full regression and player-build balance acceptance pending.

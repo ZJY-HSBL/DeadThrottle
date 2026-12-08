@@ -30,3 +30,7 @@ export function assemblyParts(layout,ground){
 function stageSupportHeight(layout){return layout.id===0?32:44}
 export function supportFailed(support,original){return support.plugin.road.broken||Math.abs(support.position.x-original.x)>support.plugin.road.w*.42||Math.abs(support.angle-original.angle)>.30||Math.abs(support.position.y-original.y)>support.plugin.road.h*.55}
 export function inAssemblyZone(layouts,x){return layouts.some(a=>x>=a.x-290&&x<=a.x+570)}
+
+// A ramp hinge is not a permanent pole joint. A steep deck must release.
+export function steepPlank(angle){return Math.abs(Math.sin(angle))>Math.sin(.58)}
+export function plankWearRate(angle,force,armor){return steepPlank(angle)?1.8+Math.max(0,force)*14+Math.max(0,armor)*.09:0}

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.14.1-alpha — screenshot-driven road and ramp fixes
+
+- Break away a steep ramp hinge even without support displacement. Apply rapid contact wear to a vertical plank during low-speed throttle, including intermittent loss of wheel contact. Expand contact bounds to the physical prop extents.
+- Replace discontinuous cropped asphalt tiles with a continuous terrain-aligned road strip and deterministic soil detailing. Clip and remap fixed wreck pile art to the actual terrain contour instead of drawing two flat rectangles. Add a crisp procedural middle-distance building layer for industrial/urban/coastal stages.
+- Add vertical hinge and shared-edge regression tests. No new art pack; installed-source background softness is not removed, only supplemented. Real screenshot acceptance pending.
+
 ## 0.14.0-alpha — authored campaign encounters
 
 - Replace random primary-road spawning in the twelve canonical stages with 48 chapter-specific encounter scores and thirteen authored motifs. Include spaced infected groups, convoy debris, explosive pockets, recovery intervals and supply caches.
