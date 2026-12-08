@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.11.0-alpha — driving presentation
+
+- Replace upper-left dashboard with bottom-center three analog dials, small top ammunition/kill counter, top route line with current/best markers, and compact pause/version controls. Keep bilingual labels and touch controls.
+- Introduce display-only velocity look-ahead and smoothed vertical camera follow; translate the entire foreground together and keep full background coverage during vertical motion. Extend terrain fill below viewport. Existing physics and save format unchanged.
+- Add camera and gauge tests and browser HUD geometry screenshot. Real installed artwork acceptance pending.
+
 ## 0.10.4-alpha — 2026-12-08
 
 - Rebuild audio with three-oscillator vehicle-specific engine, speed/load-dependent wind and tire layers, twelve themed ambient noise profiles and continuous jet layer. Add boost transition, gear, landing, skid, infected proximity, bridge warning/fall, ignition, ammunition and fuel alerts, and result cues.

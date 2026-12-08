@@ -1,5 +1,9 @@
 # Development log
 
+## 2026-12-08 — v0.11.0-alpha / driving presentation
+
+Original-game reference screenshots provided by the operator motivated a compact top route indicator and bottom-centered gauges. Implemented original three-dial UI preserving all live status values, previous best marker, current position marker, touch controls and version stamp. Camera now smoothly tracks vertical motion and uses speed look-ahead; background has bounded parallax overscan and terrain extends beyond the bottom edge. No changes to physics, rewards, save schema or original art packs. Tests cover HUD placement and camera/gauge functions. Actual browser screenshot with installed art packs remains pending. Next milestone: physically supported movable plank/crate structures, then authored dual-level routes.
+
 ## 2026-12-08 — v0.10.4-alpha / dynamic audio pass
 
 Expanded Web Audio graph to vehicle-specific engine layers, independent continuous wind/road/jet/ambient layers, event synthesis, cached noise, voice budget and compressor. Added real simulation event transitions, persistent mute, pause/menu fade and mix regression tests. All effects are procedural approximations; no licensed sample packs, recorded ambience or music. Physical simulation unchanged. Human listening and production verification remain pending. Canonical deployment uses fixed domain and existing deploy command.
