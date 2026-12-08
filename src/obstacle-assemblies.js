@@ -1,5 +1,5 @@
 // Authored encounter layouts. All dimensions are game-world pixels.
-// Ramp planks and supports are separate dynamic bodies; no hidden collision slope.
+// Ramp planks and supports are separate dynamic bodies; the approach end has a breakaway hinge. No hidden collision slope.
 export const ASSEMBLY_TYPES=['ramp','crate-stack','wreck-stack'];
 export function assemblyLayouts(stage,ground){
  const out=[],end=stage.end;

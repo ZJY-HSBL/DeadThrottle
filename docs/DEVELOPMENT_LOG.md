@@ -95,3 +95,5 @@ User screenshot showed a gap between wheels and vehicle. Reworked axle rest leng
 - Existing server deployment is unchanged.
 
 First CI: 13 logic tests passed; fixed malformed workshop price markup identified by the production build. Added compatibility fallback for older browser AbortSignal implementations. Build and browser validation rerun.
+
+Follow-up: first gravity-fall fixture failed; added a breakaway approach-end hinge (streamed with its deck) to stabilize the inclined plank before support failure. On failure the hinge is removed; both plank and support remain real dynamic bodies. Isolated the test from nearby infected and verified the fixture starts supported before checking actual fall. Revalidation pending.
