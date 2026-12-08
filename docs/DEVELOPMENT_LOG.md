@@ -1,5 +1,9 @@
 # Development log
 
+## 2026-12-08 — v0.14.0-alpha / authored encounter pacing
+
+v0.13.0 build, browser tests, full 12-stage route and Release passed. Replaced canonical campaign primary-road random spawns with 48 chapter scores compiled from thirteen hand-authored encounter motifs. Longer stages repeat motifs at controlled spacing; this is not a fully handcrafted coordinate-by-coordinate map. Main road has fixed prop and infected positions, explicit recovery beats, supply caches, and geometry/assembly exclusion checks; random remains for phase and physics feedback. Existing custom-stage generator retained for independent fixtures. HUD shows encounter name and full-route reports include count. No new art, save or economy changes. Full regression and player-build balance acceptance pending.
+
 ## 2026-12-08 — v0.13.0-alpha / dual-level viaducts
 
 v0.12.0 final hinge revision passed build, browser tests, release and full max-build normal campaign. Added one extended viaduct per stage 7–12, using three deck states and a 210px lower route. Separate upper/lower props, infected and pickups; dedicated deck collision category allows lower car through underside without turning off the bridge for other entities. Lane is latched to lower once descended until leaving viaduct. Bridge piers/railings are visual only, not drive-blocking. Upper and lower contacts tested in a synthetic world; full route run tracks actual level occupancy. Still no player-select menu or separate horizontal branch, no claim all vehicles/difficulties pass. Existing short bridge mechanics retained. No new binary art.

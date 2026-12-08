@@ -6,7 +6,7 @@
 
 A side-scrolling vehicular survival game about a last road out of a collapsed industrial wasteland. Push through infected territory, salvage cash, rebuild your vehicle, and fight for another mile.
 
-## Current build — v0.13.0-alpha
+## Current build — v0.14.0-alpha
 
 Engineering alpha: layered vehicle artwork, fixed-step vehicle physics, moving infected, stylized detachable parts, synthesized dynamic engine and impact sound, fuel-limited runs, garage upgrades and persistent progress. This is an alpha, not a finished commercial release.
 
@@ -61,3 +61,5 @@ Audio: six procedural engine profiles, speed/load-dependent wind and road layers
 Authored obstacle assemblies now include free dynamic wood planks resting on crate supports, stackable crates and three-body wreck stacks. Support displacement or destruction wakes the structure; ordinary random props are excluded from these encounter zones. Existing fixed wreck slopes remain as separate route obstacles.
 
 Stages 7–12 include long dual-level viaducts, intact / initially broken / locally fragile variants, separate upper and lower encounter sets and lane-aware vehicle collision masks. HUD reports the active level. No new art pack required; pier art is optional.
+
+Campaign encounter design: 48 chapter scores across 12 stages, with ordered authored motifs for roadblocks, infected groups, chainable barrel hazards, supply caches and clear-road intervals. Motifs repeat along long chapters at terrain-checked spacing; primary campaign placements are deterministic. Existing physical assemblies and dual-level crossings remain independent.

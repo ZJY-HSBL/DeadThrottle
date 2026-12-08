@@ -2,7 +2,7 @@ name: Full route playthrough
 on:
   push:
     branches: [main]
-    paths: ['src/bridge.js','src/physics.js','src/campaign.js','scripts/route-playthrough.mjs']
+    paths: ['src/bridge.js','src/physics.js','src/campaign.js','src/encounter-design.js','scripts/route-playthrough.mjs']
   workflow_dispatch:
 jobs:
   drive:

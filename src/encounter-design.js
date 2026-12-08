@@ -1,0 +1,59 @@
+// The four chapters of each stage have authored, ordered encounter motifs.
+// Each motif is a local arrangement, repeated only as needed to cover a long road.
+// Coordinates are game pixels. Difficulty adds infected, not impassable walls.
+export const MOTIFS=Object.freeze({
+ warm:{en:'Scattered infected',zh:'零散感染者',props:[],infected:[100,275],pace:1.15},
+ fence:{en:'Perimeter breach',zh:'围栏突破',props:[['fence',0],['crate',145]],infected:[65,255],pace:1},
+ salvage:{en:'Supply cache',zh:'补给缓存',props:[['crate',0]],infected:[160],pace:1.15,supply:'canister'},
+ barrels:{en:'Fuel hazard',zh:'油桶爆炸区',props:[['barrel',0],['barrel',130]],infected:[65,220,325],pace:1.05},
+ wreck:{en:'Wrecked convoy',zh:'废车车队',props:[['wreck',0],['crate',175]],infected:[95,270],pace:1.12},
+ rubble:{en:'Fallen masonry',zh:'塌落碎石',props:[['rubble',0],['concrete',175]],infected:[95,290],pace:1.2},
+ pipe:{en:'Pipeline debris',zh:'管道障碍',props:[['pipe',0],['barrel',165]],infected:[85,260],pace:1.1},
+ checkpoint:{en:'Security line',zh:'封锁检查线',props:[['barricade',0],['fence',170]],infected:[90,275,350],pace:1.15},
+ cargo:{en:'Freight debris',zh:'货物散落区',props:[['cargo',0],['crate',175]],infected:[95,260],pace:1.15},
+ horde:{en:'Infected cluster',zh:'感染者密集区',props:[['crate',0]],infected:[90,165,245,325],pace:1},
+ ammo:{en:'Ammo cache',zh:'弹药补给点',props:[],infected:[260],pace:1.2,supply:'ammo'},
+ coast:{en:'Coastal debris',zh:'沿海残骸',props:[['rubble',0],['wreck',175]],infected:[85,280],pace:1.2},
+ rest:{en:'Clear road',zh:'缓冲路段',props:[],infected:[],pace:1.05}
+});
+export const CHAPTER_SCORES=[
+ ['warm fence salvage rest','wreck warm fence rest','salvage barrels warm rest','fence horde salvage rest'],
+ ['wreck barrels salvage rest','warm barrels rest wreck','wreck checkpoint barrels rest','rubble salvage wreck rest'],
+ ['rubble warm salvage rest','pipe barrels ammo rest','rubble horde rest salvage','wreck rubble checkpoint rest'],
+ ['rubble wreck rest salvage','pipe rubble ammo rest','wreck rubble horde rest','checkpoint wreck salvage rest'],
+ ['checkpoint rubble rest salvage','rubble wreck ammo rest','wreck horde salvage rest','concrete_placeholder rubble salvage rest'],
+ ['fence checkpoint salvage rest','checkpoint horde ammo rest','wreck barrels checkpoint rest','rubble horde salvage rest'],
+ ['pipe barrels ammo rest','cargo pipe salvage rest','barrels horde pipe rest','wreck cargo checkpoint rest'],
+ ['checkpoint wreck ammo rest','cargo cargo barrels rest','pipe cargo horde rest','wreck checkpoint salvage rest'],
+ ['wreck horde ammo rest','rubble wreck barrels rest','pipe horde salvage rest','checkpoint wreck horde rest'],
+ ['wreck checkpoint ammo rest','rubble pipe barrels rest','wreck cargo horde rest','checkpoint barrels salvage rest'],
+ ['coast wreck salvage rest','checkpoint horde barrels rest','coast rubble ammo rest','cargo coast checkpoint rest'],
+ ['checkpoint cargo ammo rest','cargo barrels horde rest','pipe cargo ammo rest','wreck barrels horde checkpoint rest']
+].map(row=>row.map(s=>s.replace('concrete_placeholder','rubble').split(' ')));
+const countFor=(stage,diff)=>Math.max(830,stage.spacing*4.1)/(diff==='nightmare'?1.17:diff==='hard'?1.08:1);
+export function compileEncounters(stage,sections,difficulty='normal',assemblies=[]){
+ const props=[],infected=[],pickups=[],beats=[];
+ const safe=(x,pad=0)=>x>=950+pad&&x<=stage.end-650-pad&&!stage.gaps.some(g=>x>=g.start-950-pad&&x<=g.end+950+pad)&&!(stage.piles||[]).some(p=>Math.abs(p.x-x)<p.width/2+200+pad)&&!assemblies.some(a=>x>=a.x-320-pad&&x<=a.x+600+pad);
+ const scores=CHAPTER_SCORES[stage.id]||CHAPTER_SCORES[0];
+ for(const s of sections){
+  const score=scores[s.id],step=countFor(stage,difficulty);let x=Math.max(1250,s.start+step*.4),i=0;
+  while(x+420<s.end-140){
+   const name=score[i%score.length],m=MOTIFS[name],center=Math.round(x);i++;
+   if(safe(center,380)){
+    const id=beats.length;beats.push({id,name,x:center,start:center-230,end:center+430,en:m.en,zh:m.zh,section:s.id});
+    for(const [kind,dx] of m.props)props.push({kind,x:center+dx,event:id});
+    const z=[...m.infected];if(z.length&&difficulty!=='normal')z.push(390);if(z.length&&difficulty==='nightmare')z.push(-95);
+    for(const dx of z)infected.push({x:center+dx,event:id,heavy:stage.id>=4&&((id+dx)%7===0)});
+    if(m.supply)pickups.push({kind:m.supply,x:center-165,event:id});
+   }
+   x+=step*m.pace;
+  }
+ }
+ // Dedicated supply stations supplement cache motifs. Their cadence stays difficulty-sensitive.
+ const interval=stage.supply*(difficulty==='nightmare'?1.65:difficulty==='hard'?1.3:1);
+ for(let x=1200,n=0;x<stage.end-500;x+=interval,n++){
+  const px=Math.round(x);if(safe(px,30)&&!pickups.some(q=>Math.abs(q.x-px)<400)&&!props.some(q=>Math.abs(q.x-px)<90))pickups.push({kind:n%3===1?'ammo':'canister',x:px,event:null});
+ }
+ return {props,infected,pickups,beats};
+}
+export function beatAt(beats,x){return beats.find(b=>x>=b.start&&x<=b.end)||null}

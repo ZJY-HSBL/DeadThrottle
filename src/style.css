@@ -29,3 +29,5 @@
 #touch{bottom:2%;left:1.8%;right:1.8%}#touch button{min-width:6.2cqw;min-height:5.6cqw;border-radius:.4cqw;background:#20251eb8;font-size:1.2cqw}
 #touch>div{gap:.7cqw}#warning{font-size:.95cqw;margin:0}
 .boost-engaged .route-hud .progress{border:0}.boost-engaged .tri-instruments{box-shadow:0 0 .9cqw #f1a74b77}
+
+#encounter-hint{font-size:.87cqw;color:#edc78c;letter-spacing:.035em;text-shadow:0 1px 3px #000;margin-top:.2cqw}#encounter-hint[hidden]{display:none}

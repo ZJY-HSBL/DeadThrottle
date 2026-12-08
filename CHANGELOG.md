@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.14.0-alpha — authored campaign encounters
+
+- Replace random primary-road spawning in the twelve canonical stages with 48 chapter-specific encounter scores and thirteen authored motifs. Include spaced infected groups, convoy debris, explosive pockets, recovery intervals and supply caches.
+- Compile safe spawn positions outside bridge approaches, fixed wreck hills and dynamic assembly zones. Preserve legacy generator for synthetic/custom stage fixtures; keep dual-level encounters intact. Difficulty changes motif cadence and infected count.
+- Display encounter labels in driving HUD and report authored encounter counts in full-route simulations. New deterministic layout and real-world spawn integration tests.
+
 ## 0.13.0-alpha — dual-level viaducts
 
 - Extend one crossing in stages 7–12 into a long upper deck with an independent lower service road; intact, initially broken and locally fragile variants.
