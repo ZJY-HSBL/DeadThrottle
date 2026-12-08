@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.13.0-alpha — dual-level viaducts
+
+- Extend one crossing in stages 7–12 into a long upper deck with an independent lower service road; intact, initially broken and locally fragile variants.
+- Add distinct upper/lower enemies, physical props and pickups, lane-aware deck collision masks, proximity-aware targeting, railings and non-colliding visual supports. HUD identifies active route and route simulations report frames on each level.
+- Existing short bridges retained. Added geometry and two-level physics fixture. Full campaign and installed-art visual acceptance pending.
+
 ## 0.12.0-alpha — physical obstacle assemblies
 
 - Introduce deterministic, terrain-checked ramp, stacked crate and stacked wreck encounter layouts. Plank, supports and stacked vehicles are individually simulated Matter bodies; collapse follows physical support loss, with sound/feedback and ordinary collision/blast damage.

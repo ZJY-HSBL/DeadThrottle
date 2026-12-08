@@ -1,4 +1,5 @@
 import {bypassDepth,makePiles,pileHeight} from './bridge.js';
+import {longGap} from './viaduct.js';
 // One continuous inland-to-coast evacuation corridor. Game distance uses 10 world px/m.
 const rows=[
 ['Survivor Camp','幸存者营地',2000,[530,520,530,490,540,510,530],285,.23,.10,2400,'#c6a677','camp','sand'],
@@ -15,7 +16,7 @@ const rows=[
 ['Final Evacuation Port','最终撤离港',12000,[530,440,560,395,575,435,530],105,.78,.50,6200,'#667789','port','oil']
 ];
 export const MAP_POINTS=[[9,19],[18,36],[28,25],[37,43],[46,24],[54,47],[64,37],[72,52],[81,42],[87,61],[76,75],[91,83]];
-export const STAGES=rows.map(([en,zh,meters,heights,spacing,obstacles,heavy,supply,tint,theme,surface],id)=>{const end=185+meters*10;const gaps=id<2?[]:Array.from({length:id<5?2:id<9?3:4},(_,n)=>{const x=Math.round(end*(.23+n*.17)/55)*55;const width=55*(id<4?2:id<9?3:4)+(n%2)*55;return {start:x,end:x+width}});const s={id,en,zh,meters,end,heights,spacing,obstacles,heavy,supply,tint,theme,surface,gaps,seed:12+id*719,bonus:350+id*240,pressure:1+id*.065,timeLimit:Math.ceil(meters/8)+180};s.piles=makePiles(s);return s});
+export const STAGES=rows.map(([en,zh,meters,heights,spacing,obstacles,heavy,supply,tint,theme,surface],id)=>{const end=185+meters*10;const gaps=id<2?[]:Array.from({length:id<5?2:id<9?3:4},(_,n)=>{const x=Math.round(end*(.23+n*.17)/55)*55;const width=55*(id<4?2:id<9?3:4)+(n%2)*55;return longGap(id,{start:x,end:x+width},n)});const s={id,en,zh,meters,end,heights,spacing,obstacles,heavy,supply,tint,theme,surface,gaps,seed:12+id*719,bonus:350+id*240,pressure:1+id*.065,timeLimit:Math.ceil(meters/8)+180};s.piles=makePiles(s);return s});
 export const DIFFICULTIES={normal:{en:'Normal',zh:'普通',density:1,damage:1,fuel:1,health:1,reward:1,supply:1},hard:{en:'Hard',zh:'困难',density:1.38,damage:1.5,fuel:1.24,health:1.3,reward:1.3,supply:1.3},nightmare:{en:'Nightmare',zh:'噩梦',density:1.75,damage:1.95,fuel:1.48,health:1.65,reward:1.65,supply:1.65}};
 export function getStage(id=0){return STAGES[Math.max(0,Math.min(STAGES.length-1,Math.trunc(Number(id)||0)))]}
 export function gapAt(stage,x){return stage.gaps.find(g=>x>=g.start&&x<g.end)}

@@ -1,5 +1,9 @@
 # Development log
 
+## 2026-12-08 — v0.13.0-alpha / dual-level viaducts
+
+v0.12.0 final hinge revision passed build, browser tests, release and full max-build normal campaign. Added one extended viaduct per stage 7–12, using three deck states and a 210px lower route. Separate upper/lower props, infected and pickups; dedicated deck collision category allows lower car through underside without turning off the bridge for other entities. Lane is latched to lower once descended until leaving viaduct. Bridge piers/railings are visual only, not drive-blocking. Upper and lower contacts tested in a synthetic world; full route run tracks actual level occupancy. Still no player-select menu or separate horizontal branch, no claim all vehicles/difficulties pass. Existing short bridge mechanics retained. No new binary art.
+
 ## 2026-12-08 — v0.12.0-alpha / physical obstacle assemblies
 
 v0.11.0 CI and Release completed successfully. Last physical run (v0.10.3, unchanged in presentation-only v0.11.0) cleared 11/12, stage 5 stopped at 1916m near an initially broken gap. Added authored ramp/crate/wreck encounters, independent movable bodies, physically resting plank, support displacement/collapse tracking, audible collapse feedback, reserved random prop zones and plank contact traction. The existing fixed wreck hills remain; new three-body wreck stacks are distinct. For initially broken bridge gaps omit the downstream floating deck to avoid trapping the bypass. Tests exercise support movement and gravity-driven plank fall, not proof every ramp is passable. Full route simulation reruns; human gameplay and visual acceptance pending.
