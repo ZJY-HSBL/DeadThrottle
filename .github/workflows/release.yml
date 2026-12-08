@@ -1,37 +1,70 @@
 name: Alpha release
 on:
-  push:
+  workflow_run:
+    workflows: ['Build and test']
+    types: [completed]
     branches: [main]
-    paths: ['package.json', '.github/workflows/release.yml', 'src/**', 'tests/**', 'public/**']
   workflow_dispatch:
+    inputs:
+      ci_run_id:
+        description: 'Successful Build and test run ID from a main push'
+        required: true
+        type: string
 permissions:
   contents: write
+  actions: read
 concurrency:
   group: deadthrottle-alpha-release
   cancel-in-progress: false
 jobs:
   release:
+    if: github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push' && github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-24.04
+    timeout-minutes: 10
     steps:
+      - name: Verify trusted successful CI run
+        id: ci
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_ID: ${{ github.event.workflow_run.id || inputs.ci_run_id }}
+          REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          [[ "$RUN_ID" =~ ^[0-9]+$ ]]
+          workflow_id=$(gh api "repos/$REPO/actions/workflows/ci.yml" --jq .id)
+          gh api "repos/$REPO/actions/runs/$RUN_ID" > "$RUNNER_TEMP/validated-run.json"
+          jq -e --arg repo "$REPO" --arg workflow "$workflow_id" '(.workflow_id|tostring)==$workflow and .head_repository.full_name==$repo and .head_branch=="main" and .event=="push" and .status=="completed" and .conclusion=="success"' "$RUNNER_TEMP/validated-run.json" >/dev/null
+          sha=$(jq -r .head_sha "$RUNNER_TEMP/validated-run.json")
+          [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          echo "run_id=$RUN_ID" >> "$GITHUB_OUTPUT"
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
         with:
-          node-version: '22'
-      - run: npm install --no-audit --no-fund
-      - run: bash -n scripts/deploy-release.sh && bash -n scripts/setup-domain.sh
-      - run: npm test
-      - run: npm run build
-      - run: npx playwright install --with-deps chromium
-      - run: npm run test:e2e
-      - run: cd dist && zip -qr ../deadthrottle-web.zip .
-      - run: sha256sum deadthrottle-web.zip > SHA256SUMS
+          ref: ${{ steps.ci.outputs.sha }}
+          persist-credentials: false
+      - name: Reuse the tested build artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: deadthrottle-web
+          path: dist
+          run-id: ${{ steps.ci.outputs.run_id }}
+          github-token: ${{ github.token }}
+      - name: Verify and package build
+        run: |
+          set -euo pipefail
+          test -s dist/index.html && test -d dist/assets && test -s dist/art/logo.svg
+          (cd dist && zip -qr ../deadthrottle-web.zip .)
+          sha256sum deadthrottle-web.zip > SHA256SUMS
       - name: Publish tested alpha if version is new
         env:
           GH_TOKEN: ${{ github.token }}
+          TESTED_SHA: ${{ steps.ci.outputs.sha }}
+          CI_RUN_ID: ${{ steps.ci.outputs.run_id }}
         run: |
+          set -euo pipefail
           TAG="v$(node -p "require('./package.json').version")"
           if gh release view "$TAG" >/dev/null 2>&1; then
-            echo "Version already published; preserving immutable release."
+            echo 'Version already published; preserving immutable release.'
           else
-            gh release create "$TAG" deadthrottle-web.zip SHA256SUMS --target "$GITHUB_SHA" --title "DeadThrottle $TAG" --notes "Engineering alpha. Automated tests, build and Chromium smoke test passed; production art and human playtesting remain outstanding. Not a commercial release." --prerelease
+            gh release create "$TAG" deadthrottle-web.zip SHA256SUMS --target "$TESTED_SHA" --title "DeadThrottle $TAG" --notes "Engineering alpha. Reuses the exact build artifact from successful CI run $CI_RUN_ID (unit tests, build and Chromium smoke test passed). Production art and human playtesting remain outstanding. Not a commercial release." --prerelease
           fi
