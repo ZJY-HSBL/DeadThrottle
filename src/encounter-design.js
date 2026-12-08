@@ -17,11 +17,11 @@ export const MOTIFS=Object.freeze({
  rest:{en:'Clear road',zh:'缓冲路段',props:[],infected:[],pace:1.05}
 });
 export const CHAPTER_SCORES=[
- ['warm fence salvage rest','wreck warm fence rest','salvage barrels warm rest','fence horde salvage rest'],
+ ['warm fence salvage rest','wreck barrels fence rest','barrels salvage warm rest','fence horde salvage rest'],
  ['wreck barrels salvage rest','warm barrels rest wreck','wreck checkpoint barrels rest','rubble salvage wreck rest'],
  ['rubble warm salvage rest','pipe barrels ammo rest','rubble horde rest salvage','wreck rubble checkpoint rest'],
  ['rubble wreck rest salvage','pipe rubble ammo rest','wreck rubble horde rest','checkpoint wreck salvage rest'],
- ['checkpoint rubble rest salvage','rubble wreck ammo rest','wreck horde salvage rest','concrete_placeholder rubble salvage rest'],
+ ['checkpoint rubble rest salvage','rubble wreck ammo rest','wreck horde salvage rest','rubble wreck salvage rest'],
  ['fence checkpoint salvage rest','checkpoint horde ammo rest','wreck barrels checkpoint rest','rubble horde salvage rest'],
  ['pipe barrels ammo rest','cargo pipe salvage rest','barrels horde pipe rest','wreck cargo checkpoint rest'],
  ['checkpoint wreck ammo rest','cargo cargo barrels rest','pipe cargo horde rest','wreck checkpoint salvage rest'],
@@ -29,7 +29,7 @@ export const CHAPTER_SCORES=[
  ['wreck checkpoint ammo rest','rubble pipe barrels rest','wreck cargo horde rest','checkpoint barrels salvage rest'],
  ['coast wreck salvage rest','checkpoint horde barrels rest','coast rubble ammo rest','cargo coast checkpoint rest'],
  ['checkpoint cargo ammo rest','cargo barrels horde rest','pipe cargo ammo rest','wreck barrels horde checkpoint rest']
-].map(row=>row.map(s=>s.replace('concrete_placeholder','rubble').split(' ')));
+].map(row=>row.map(s=>s.split(' ')));
 const countFor=(stage,diff)=>Math.max(830,stage.spacing*4.1)/(diff==='nightmare'?1.17:diff==='hard'?1.08:1);
 export function compileEncounters(stage,sections,difficulty='normal',assemblies=[]){
  const props=[],infected=[],pickups=[],beats=[];
@@ -38,8 +38,9 @@ export function compileEncounters(stage,sections,difficulty='normal',assemblies=
  for(const s of sections){
   const score=scores[s.id],step=countFor(stage,difficulty);let x=Math.max(1250,s.start+step*.4),i=0;
   while(x+420<s.end-140){
-   const name=score[i%score.length],m=MOTIFS[name],center=Math.round(x);i++;
-   if(safe(center,380)){
+   const name=score[i%score.length],m=MOTIFS[name],center=Math.round(x);
+   if(safe(center,400)){
+    i++;
     const id=beats.length;beats.push({id,name,x:center,start:center-230,end:center+430,en:m.en,zh:m.zh,section:s.id});
     for(const [kind,dx] of m.props)props.push({kind,x:center+dx,event:id});
     const z=[...m.infected];if(z.length&&difficulty!=='normal')z.push(390);if(z.length&&difficulty==='nightmare')z.push(-95);
@@ -48,6 +49,12 @@ export function compileEncounters(stage,sections,difficulty='normal',assemblies=
    }
    x+=step*m.pace;
   }
+ }
+ // Required teaching hazard: a safe, otherwise clear beat becomes a barrel pair.
+ // Preserve the rest of the chapter score and at least one other recovery beat.
+ if(stage.id===0&&!props.some(p=>p.kind==='barrel')){
+  const b=beats.find(q=>q.name==='rest'&&q.section>=1)||beats.find(q=>q.name==='rest');
+  if(b){const m=MOTIFS.barrels;Object.assign(b,{name:'barrels',en:m.en,zh:m.zh});for(const [kind,dx] of m.props)props.push({kind,x:b.x+dx,event:b.id});for(const dx of m.infected)infected.push({x:b.x+dx,event:b.id,heavy:false})}
  }
  // Dedicated supply stations supplement cache motifs. Their cadence stays difficulty-sensitive.
  const interval=stage.supply*(difficulty==='nightmare'?1.65:difficulty==='hard'?1.3:1);

@@ -105,3 +105,5 @@ User screenshot showed a gap between wheels and vehicle. Reworked axle rest leng
 First CI: 13 logic tests passed; fixed malformed workshop price markup identified by the production build. Added compatibility fallback for older browser AbortSignal implementations. Build and browser validation rerun.
 
 Follow-up: first gravity-fall fixture failed; added a breakaway approach-end hinge (streamed with its deck) to stabilize the inclined plank before support failure. On failure the hinge is removed; both plank and support remain real dynamic bodies. Isolated the test from nearby infected and verified the fixture starts supported before checking actual fall. Revalidation pending.
+
+First v0.14 simulation cleared 12/12, but regression tests found the first-stage barrel pair was skipped by exclusion zones. Advance chapter motifs only when accepted, add explicit barrel motifs in chapters two and three, reserve 400px for the hardest enemy offset, and retain a safe teaching barrel pair if none survives. Re-run all tests and route simulation.
