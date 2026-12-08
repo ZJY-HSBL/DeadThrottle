@@ -50,16 +50,26 @@ export function compileEncounters(stage,sections,difficulty='normal',assemblies=
    x+=step*m.pace;
   }
  }
- // Required teaching hazard: a safe, otherwise clear beat becomes a barrel pair.
- // Preserve the rest of the chapter score and at least one other recovery beat.
+ // Replace an accepted beat atomically: no orphaned obstacles or infected.
+ function replaceBeat(b,name){const m=MOTIFS[name];for(const list of [props,infected,pickups])for(let i=list.length-1;i>=0;i--)if(list[i].event===b.id)list.splice(i,1);Object.assign(b,{name,en:m.en,zh:m.zh});for(const [kind,dx] of m.props)props.push({kind,x:b.x+dx,event:b.id});const offsets=[...m.infected];if(offsets.length&&difficulty!=='normal')offsets.push(390);if(offsets.length&&difficulty==='nightmare')offsets.push(-95);for(const dx of offsets)infected.push({x:b.x+dx,event:b.id,heavy:false});if(m.supply)pickups.push({kind:m.supply,x:b.x-165,event:b.id})}
+ // Preserve a teaching barrel pair even when exclusion zones remove the original motif.
  if(stage.id===0&&!props.some(p=>p.kind==='barrel')){
-  const b=beats.find(q=>q.name==='rest'&&q.section>=1)||beats.find(q=>q.name==='rest');
-  if(b){const m=MOTIFS.barrels;Object.assign(b,{name:'barrels',en:m.en,zh:m.zh});for(const [kind,dx] of m.props)props.push({kind,x:b.x+dx,event:b.id});for(const dx of m.infected)infected.push({x:b.x+dx,event:b.id,heavy:false})}
+  const b=beats.find(q=>q.name==='rest'&&q.section>=1)||beats.find(q=>q.name==='warm'&&q.section>=1)||beats.find(q=>q.section>=1);
+  if(b)replaceBeat(b,'barrels');
  }
+ // Mandatory recovery beat: protect at least one real empty encounter zone.
+ if(!beats.some(b=>b.name==='rest')){const b=beats.find(q=>q.section>=1&&q.name==='warm')||beats.find(q=>q.section>=1&&['fence','wreck','rubble','checkpoint','cargo','horde','coast'].includes(q.name));if(b)replaceBeat(b,'rest')}
  // Dedicated supply stations supplement cache motifs. Their cadence stays difficulty-sensitive.
  const interval=stage.supply*(difficulty==='nightmare'?1.65:difficulty==='hard'?1.3:1);
  for(let x=1200,n=0;x<stage.end-500;x+=interval,n++){
-  const px=Math.round(x);if(safe(px,30)&&!pickups.some(q=>Math.abs(q.x-px)<400)&&!props.some(q=>Math.abs(q.x-px)<90))pickups.push({kind:n%3===1?'ammo':'canister',x:px,event:null});
+  const px=Math.round(x);if(safe(px,30)&&!beats.some(b=>b.name==='rest'&&px>=b.start&&px<=b.end)&&!pickups.some(q=>Math.abs(q.x-px)<400)&&!props.some(q=>Math.abs(q.x-px)<90))pickups.push({kind:n%3===1?'ammo':'canister',x:px,event:null});
+ }
+ // Dense difficulty scores can generate more cache motifs despite larger station spacing.
+ // Cap the combined primary-road supply budget, not just station cadence.
+ if(difficulty!=='normal'){
+  const reference=compileEncounters(stage,sections,difficulty==='hard'?'normal':'hard',assemblies).pickups.length;
+  const limit=Math.max(0,Math.min(reference-1,Math.floor(reference*(difficulty==='hard'?.84:.82))));
+  if(pickups.length>limit){pickups.sort((a,b)=>a.x-b.x);const keep=new Set(Array.from({length:limit},(_,i)=>pickups[Math.floor((i+.5)*pickups.length/limit)]));for(let i=pickups.length-1;i>=0;i--)if(!keep.has(pickups[i]))pickups.splice(i,1)}
  }
  return {props,infected,pickups,beats};
 }

@@ -12,7 +12,8 @@ for cmd in curl python3 sha256sum flock; do command -v "$cmd" >/dev/null || { ec
 install -d -m 755 "$base/releases"
 [[ ! -L "$base/releases" ]] || { echo "Refusing symlink release root" >&2; exit 1; }
 exec 9>"$base/.deploy.lock"
-flock 9
+printf 'Checking deployment lock...\n'
+flock -w 5 9 || { echo 'Another deployment is holding the lock. Cancel or inspect it before retrying.' >&2; exit 1; }
 work=$(mktemp -d)
 stage=""
 entry=""
@@ -20,8 +21,16 @@ site_entry=""
 trap 'rm -rf -- "$work"; if [[ -n "$stage" ]]; then rm -rf -- "$stage"; fi; if [[ -n "$entry" ]]; then rm -f -- "$entry"; fi; if [[ -n "$site_entry" ]]; then rm -f -- "$site_entry"; fi' EXIT
 target="$base/releases/$version"
 if [[ ! -d "$target" ]]; then
-  curl --http1.1 --fail --silent --show-error --location --retry 6 --retry-all-errors --connect-timeout 15 --max-time 240 "$repo/$version/deadthrottle-web.zip" -o "$work/deadthrottle-web.zip"
-  curl --http1.1 --fail --silent --show-error --location --retry 6 --retry-all-errors --connect-timeout 15 --max-time 60 "$repo/$version/SHA256SUMS" -o "$work/SHA256SUMS"
+  download() {
+    local name="$1" code
+    printf 'Downloading %s / %s...\n' "$version" "$name"
+    if ! code=$(curl --http1.1 --fail --show-error --progress-bar --location --retry 2 --retry-max-time 60 --connect-timeout 10 --max-time 45 --write-out '%{http_code}' "$repo/$version/$name" -o "$work/$name"); then
+      if [[ "$code" == 404 ]]; then echo "Release asset not published: $version/$name. Check GitHub Releases; no files changed." >&2; else echo "Download failed (HTTP $code). Current site unchanged." >&2; fi
+      exit 1
+    fi
+  }
+  download deadthrottle-web.zip
+  download SHA256SUMS
   (cd "$work"; grep -E '^[a-fA-F0-9]{64}  deadthrottle-web\.zip$' SHA256SUMS > expected; sha256sum -c expected)
   stage=$(mktemp -d "$base/releases/.incoming.XXXXXX")
   python3 - "$work/deadthrottle-web.zip" "$stage" <<'PY'
