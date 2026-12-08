@@ -1,5 +1,9 @@
 # Development log
 
+## 2026-12-08 — v0.12.0-alpha / physical obstacle assemblies
+
+v0.11.0 CI and Release completed successfully. Last physical run (v0.10.3, unchanged in presentation-only v0.11.0) cleared 11/12, stage 5 stopped at 1916m near an initially broken gap. Added authored ramp/crate/wreck encounters, independent movable bodies, physically resting plank, support displacement/collapse tracking, audible collapse feedback, reserved random prop zones and plank contact traction. The existing fixed wreck hills remain; new three-body wreck stacks are distinct. For initially broken bridge gaps omit the downstream floating deck to avoid trapping the bypass. Tests exercise support movement and gravity-driven plank fall, not proof every ramp is passable. Full route simulation reruns; human gameplay and visual acceptance pending.
+
 ## 2026-12-08 — v0.11.0-alpha / driving presentation
 
 Original-game reference screenshots provided by the operator motivated a compact top route indicator and bottom-centered gauges. Implemented original three-dial UI preserving all live status values, previous best marker, current position marker, touch controls and version stamp. Camera now smoothly tracks vertical motion and uses speed look-ahead; background has bounded parallax overscan and terrain extends beyond the bottom edge. No changes to physics, rewards, save schema or original art packs. Tests cover HUD placement and camera/gauge functions. Actual browser screenshot with installed art packs remains pending. Next milestone: physically supported movable plank/crate structures, then authored dual-level routes.

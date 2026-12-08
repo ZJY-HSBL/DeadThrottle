@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.12.0-alpha — physical obstacle assemblies
+
+- Introduce deterministic, terrain-checked ramp, stacked crate and stacked wreck encounter layouts. Plank, supports and stacked vehicles are individually simulated Matter bodies; collapse follows physical support loss, with sound/feedback and ordinary collision/blast damage.
+- Reserve encounter zones from random prop generation; wheels use plank slope when in contact. Remove far-side hanging deck in initially broken bridge gaps to keep the lower road open.
+- Add actual support displacement/fall fixture, layout checks and full-route collapse diagnostics. Original fixed wreck hills remain. No new asset pack required.
+
 ## 0.11.0-alpha — driving presentation
 
 - Replace upper-left dashboard with bottom-center three analog dials, small top ammunition/kill counter, top route line with current/best markers, and compact pause/version controls. Keep bilingual labels and touch controls.

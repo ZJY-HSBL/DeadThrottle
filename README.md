@@ -6,7 +6,7 @@
 
 A side-scrolling vehicular survival game about a last road out of a collapsed industrial wasteland. Push through infected territory, salvage cash, rebuild your vehicle, and fight for another mile.
 
-## Current build — v0.11.0-alpha
+## Current build — v0.12.0-alpha
 
 Engineering alpha: layered vehicle artwork, fixed-step vehicle physics, moving infected, stylized detachable parts, synthesized dynamic engine and impact sound, fuel-limited runs, garage upgrades and persistent progress. This is an alpha, not a finished commercial release.
 
@@ -57,3 +57,5 @@ SiegePack-v1: 44 independently cropped transparent WebP assets, three visual equ
 Explosive red-marked barrels can be triggered by collision or the automatic gun and propagate chain reactions. Arcade area damage affects infected, nearby destructible props and player integrity. Scene backdrop now fills the viewport, structures are smaller midground facades, and road surface is separated from the lower earth layer. No new resource pack required for this build.
 
 Audio: six procedural engine profiles, speed/load-dependent wind and road layers, twelve ambient profiles, boost ignition/stop, gear-change, landing, bridge warning/fall, low fuel and empty-ammo cues. Layered event synthesis and compressor/voice budget; mute persists locally. No external recordings or asset pack needed. Actual speaker/headphone mixing acceptance pending.
+
+Authored obstacle assemblies now include free dynamic wood planks resting on crate supports, stackable crates and three-body wreck stacks. Support displacement or destruction wakes the structure; ordinary random props are excluded from these encounter zones. Existing fixed wreck slopes remain as separate route obstacles.
