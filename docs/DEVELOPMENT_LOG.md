@@ -119,3 +119,8 @@ Release blocked by the existing untouched-ramp stability fixture: a transient st
 ### Release pipeline efficiency
 
 The v0.14.1 release repeated Chromium installation despite successful CI. The release workflow now consumes the successful main-push CI artifact by verified run ID and exact tested commit SHA. Manual dispatch accepts a successful CI run ID. No second npm install, build, browser download or test pass. Preserves SHA256 and immutable tags; separate full-route workflow remains unchanged. New workflow is pending CI validation; previously running release left intact.
+
+
+## 2026-12-11 — v0.15 development / progression audit baseline
+
+Added shared live/headless run settlement and regression coverage, plus a separate three-difficulty fresh-save campaign audit. First run uses the untouched hatchback and 120 cash; subsequent runs use a deterministic, explicitly non-optimal purchase heuristic, real earned rewards and fixed-step physics. Stops after 12 attempts per stage or 72 total; records purchase, progress, fuel, failure, nearby obstacles and vehicle configuration. A failed audit is diagnostic, not proof that human completion is impossible. No physics, economy coefficients, save schema, release version, or production deployment changed. Balance changes require actual audit reports; human playtesting remains necessary.

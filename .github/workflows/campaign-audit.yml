@@ -1,0 +1,32 @@
+name: Campaign progression audit
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'src/**'
+      - 'scripts/campaign-audit.mjs'
+      - '.github/workflows/campaign-audit.yml'
+  workflow_dispatch:
+jobs:
+  progression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        difficulty: [normal, hard, nightmare]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-audit --no-fund
+      - name: Fresh-save campaign audit
+        run: |
+          set -o pipefail
+          npm run test:campaign -- ${{ matrix.difficulty }} | tee campaign-report.txt
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: campaign-${{ matrix.difficulty }}
+          path: campaign-report.txt
