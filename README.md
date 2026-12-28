@@ -1,18 +1,18 @@
 <p align="center"><img src="public/art/logo.svg" width="560" alt="DeadThrottle"></p>
 
-# DEADTHROTTLE
+# DeadThrottle
 
-**The road is dead. Keep driving.**
+A side-scrolling driving game set in an abandoned industrial wasteland. Drive through infected territory, earn cash and spend it on vehicle upgrades before the next run.
 
-A side-scrolling vehicular survival game about a last road out of a collapsed industrial wasteland. Push through infected territory, salvage cash, rebuild your vehicle, and fight for another mile.
+[Web version](https://deadthrottle.haishengbulang.cn/) · [Releases](https://github.com/ZJY-HSBL/DeadThrottle/releases)
 
 ## Current build — v0.14.1-alpha
 
-Engineering alpha: layered vehicle artwork, fixed-step vehicle physics, moving infected, stylized detachable parts, synthesized dynamic engine and impact sound, fuel-limited runs, garage upgrades and persistent progress. This is an alpha, not a finished commercial release.
+The alpha includes fuel-limited runs, moving infected, garage upgrades and persistent progress. Vehicle motion uses fixed-step physics with layered artwork, stylized detachable parts, and synthesized engine and impact sounds. Production art and human playtesting are still pending.
 
 ## Production website
 
-Permanent entry: https://deadthrottle.haishengbulang.cn/ . DNS and HTTPS configured by operator; browser acceptance remains pending. The legacy API-hosted entry remains available. See [deployment](docs/DEPLOYMENT.md) for setup and local save transfer.
+The production URL is listed above. DNS and HTTPS are configured by the operator; browser acceptance remains pending. The legacy API-hosted entry remains available. See [deployment](docs/DEPLOYMENT.md) for setup and local save transfer.
 
 ## Run
 
